@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import styles from './ProductShowcase.module.css';
 import MagneticButton from '@/components/MagneticButton';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Zap, Code, Component, Shield, Cpu } from 'lucide-react';
 
 const IconMap: Record<string, React.ElementType> = {
@@ -83,8 +84,18 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                   <motion.div
                     animate={{ y: [0, -10, 0] }}
                     transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                    style={{ position: 'relative', width: '200px', height: '200px' }}
                   >
-                    <Icon size={120} className={styles.mockupIcon} strokeWidth={1} />
+                    {product.slug === 'aether' || product.slug === 'veil' ? (
+                      <Image 
+                        src={`/images/logos/${product.slug}.png`}
+                        alt={`${product.title} Logo`}
+                        fill
+                        style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.2))' }}
+                      />
+                    ) : (
+                      <Icon size={120} className={styles.mockupIcon} strokeWidth={1} />
+                    )}
                   </motion.div>
                 </div>
               </motion.div>
