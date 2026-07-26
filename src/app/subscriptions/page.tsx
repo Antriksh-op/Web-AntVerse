@@ -55,26 +55,28 @@ export default function SubscriptionsPage() {
         <div className={styles.grid}>
           {plans.map((plan) => (
             <GlassCard key={plan.name} className={styles.pricingCard}>
-              <div className={styles.planHeader}>
-                <h3 className={styles.planName}>{plan.name}</h3>
-                <div className={styles.priceContainer}>
-                  <span className={styles.price}>{plan.price}</span>
-                  <span className={styles.period}>{plan.period}</span>
-                </div>
-                <p className={styles.planDesc}>{plan.description}</p>
-              </div>
-
-              <div className={styles.featuresList}>
-                {plan.features.map((feature, i) => (
-                  <div key={i} className={styles.featureItem}>
-                    <Check size={18} className={styles.checkIcon} />
-                    <span>{feature}</span>
+              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <div className={styles.planHeader}>
+                  <h3 className={styles.planName}>{plan.name}</h3>
+                  <div className={styles.priceContainer}>
+                    <span className={styles.price}>{plan.price}</span>
+                    <span className={styles.period}>{plan.period}</span>
                   </div>
-                ))}
-              </div>
+                  <p className={styles.planDesc}>{plan.description}</p>
+                </div>
 
-              <div className={styles.cardFooter}>
-                <SubscribeButton tier={plan.name} priceNum={plan.priceNum} />
+                <div className={styles.featuresList}>
+                  {plan.features.map((feature, i) => (
+                    <div key={i} className={styles.featureItem}>
+                      <Check size={18} className={styles.checkIcon} />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={styles.cardFooter}>
+                  <SubscribeButton tier={plan.name} priceNum={plan.priceNum} />
+                </div>
               </div>
             </GlassCard>
           ))}

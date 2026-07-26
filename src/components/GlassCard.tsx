@@ -18,7 +18,7 @@ export default function GlassCard({ children, className, hoverEffect = true }: G
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       style={{ overflow: 'hidden' }}
     >
-      <div style={{ position: 'relative', zIndex: 1, padding: '2rem' }}>
+      <div style={{ position: 'relative', zIndex: 1, padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
         {children}
       </div>
       {hoverEffect && (
