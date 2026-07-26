@@ -11,6 +11,17 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { claimLicense } from '@/app/actions/licenses';
 import { useRouter } from 'next/navigation';
+import { getProductConfig } from '@/config/products';
+import ProductOverview from './components/ProductOverview';
+import ProductFeatures from './components/ProductFeatures';
+import ProductGallery from './components/ProductGallery';
+import ProductHighlights from './components/ProductHighlights';
+import ProductSpecifications from './components/ProductSpecifications';
+import ProductRequirements from './components/ProductRequirements';
+import ProductChangelog from './components/ProductChangelog';
+import ProductFAQ from './components/ProductFAQ';
+import ProductRelated from './components/ProductRelated';
+import ProductCTA from './components/ProductCTA';
 import UpiCheckoutModal from '@/components/UpiCheckoutModal';
 
 const featureIcons = [Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code];
@@ -18,6 +29,7 @@ const featureIcons = [Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow,
 export default function ProductClientView({ product, isLoggedIn, hasLicense }: { product: any, isLoggedIn: boolean, hasLicense: boolean }) {
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
+  const config = getProductConfig(product.slug);
 
   let glowClass = styles.glowGeneric;
   if (product.slug === 'aether') glowClass = styles.glowAether;
@@ -146,48 +158,74 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
         </motion.div>
       </Section>
 
-      <Section className={styles.features}>
-        <motion.h2 
-          className={styles.sectionTitle}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          Key Features
-        </motion.h2>
-
-        <div className={styles.bentoGrid}>
-          {product.features?.map((feature: string, i: number) => {
-            const Icon = featureIcons[i % featureIcons.length];
-            const isWide = i === 0 || i === 3;
-            const isTall = i === 1;
-
-            return (
-              <motion.div
-                key={i}
-                className={`${isWide ? styles.bentoWide : ''} ${isTall ? styles.bentoTall : ''}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                style={{ height: '100%' }}
-              >
-                <GlassCard hoverEffect={true} className={styles.bentoCard}>
-                  <div className={styles.featureIcon}>
-                    <Icon size={32} strokeWidth={1.5} />
-                  </div>
-                  <div className={styles.featureContent}>
-                    <h3 className={styles.featureTitle}>{feature}</h3>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
-                      Experience the pinnacle of software engineering, designed meticulously to provide seamless integration and flawless execution.
-                    </p>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            );
-          })}
+      {/* Dynamic Config Sections */}
+      {config && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          {config.overview && <ProductOverview overview={config.overview} />}
+          {config.features && <ProductFeatures features={config.features} />}
+          {config.gallery && <ProductGallery images={config.gallery} />}
+          {config.highlights && <ProductHighlights highlights={config.highlights} />}
+          {config.specifications && <ProductSpecifications specs={config.specifications} />}
+          {config.requirements && <ProductRequirements requirements={config.requirements} />}
+          {config.changelog && <ProductChangelog changelog={config.changelog} />}
+          {config.faq && <ProductFAQ faq={config.faq} />}
+          {config.relatedProducts && <ProductRelated related={config.relatedProducts} />}
+          
+          {config.cta && (
+            <ProductCTA 
+              cta={config.cta} 
+              tier={product.tier || 'Standard'} 
+              priceNum={getProductPrice()} 
+            />
+          )}
         </div>
-      </Section>
+      )}
+
+      {/* Fallback for products without a config (e.g. old Supabase data) */}
+      {!config && product.features && (
+        <Section className={styles.features}>
+          <motion.h2 
+            className={styles.sectionTitle}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            Key Features
+          </motion.h2>
+
+          <div className={styles.bentoGrid}>
+            {product.features?.map((feature: string, i: number) => {
+              const Icon = featureIcons[i % featureIcons.length];
+              const isWide = i === 0 || i === 3;
+              const isTall = i === 1;
+
+              return (
+                <motion.div
+                  key={i}
+                  className={`${isWide ? styles.bentoWide : ''} ${isTall ? styles.bentoTall : ''}`}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  style={{ height: '100%' }}
+                >
+                  <GlassCard hoverEffect={true} className={styles.bentoCard}>
+                    <div className={styles.featureIcon}>
+                      <Icon size={32} strokeWidth={1.5} />
+                    </div>
+                    <div className={styles.featureContent}>
+                      <h3 className={styles.featureTitle}>{feature}</h3>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
+                        Experience the pinnacle of software engineering, designed meticulously to provide seamless integration and flawless execution.
+                      </p>
+                    </div>
+                  </GlassCard>
+                </motion.div>
+              );
+            })}
+          </div>
+        </Section>
+      )}
       
       {modalOpen && (
         <UpiCheckoutModal 
