@@ -6,6 +6,8 @@ import GlassCard from '@/components/GlassCard';
 import { signOut } from '../account/actions';
 import MagneticButton from '@/components/MagneticButton';
 import styles from './dashboard.module.css';
+import LicenseCard from './LicenseCard';
+import Link from 'next/link';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -15,6 +17,15 @@ export default async function DashboardPage() {
   if (error || !user) {
     redirect('/account');
   }
+
+  // Fetch licenses and join with products
+  const { data: licenses } = await supabase
+    .from('user_licenses')
+    .select(`
+      *,
+      products (*)
+    `)
+    .eq('user_id', user.id);
 
   return (
     <div className={styles.container}>
@@ -31,17 +42,25 @@ export default async function DashboardPage() {
           </form>
         </div>
 
-        <div className={styles.grid}>
-          <GlassCard className={styles.card}>
-            <h2>Active Licenses</h2>
-            <p className={styles.emptyState}>No active licenses found.</p>
+        <h2 className={styles.sectionTitle}>Your Software</h2>
+        
+        {licenses && licenses.length > 0 ? (
+          <div className={styles.licenseGrid}>
+             {licenses.map(license => (
+               <LicenseCard key={license.id} license={license} />
+             ))}
+          </div>
+        ) : (
+          <GlassCard className={styles.emptyStateCard}>
+            <div className={styles.emptyContent}>
+              <h3 className={styles.emptyTitle}>Your ecosystem is empty</h3>
+              <p className={styles.emptyDesc}>You haven't claimed any software licenses yet.</p>
+              <Link href="/products" className={styles.exploreLink}>
+                Explore Ecosystem
+              </Link>
+            </div>
           </GlassCard>
-
-          <GlassCard className={styles.card}>
-            <h2>Beta Access</h2>
-            <p className={styles.emptyState}>You are not enrolled in any beta programs.</p>
-          </GlassCard>
-        </div>
+        )}
       </Section>
     </div>
   );

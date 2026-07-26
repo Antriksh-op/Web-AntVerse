@@ -17,5 +17,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  return <ProductClientView product={product} />;
+  // Check auth and ownership
+  const { data: { user } } = await supabase.auth.getUser();
+  let hasLicense = false;
+
+  if (user) {
+    const { data: license } = await supabase
+      .from('user_licenses')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('product_id', product.id)
+      .single();
+    
+    if (license) hasLicense = true;
+  }
+
+  return <ProductClientView product={product} isLoggedIn={!!user} hasLicense={hasLicense} />;
 }

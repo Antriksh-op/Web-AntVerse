@@ -1,18 +1,23 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import MagneticButton from '@/components/MagneticButton';
 import styles from './product.module.css';
-import { Download, ArrowLeft, Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code } from 'lucide-react';
+import { Download, ArrowLeft, Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code, Key } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { claimLicense } from '@/app/actions/licenses';
+import { useRouter } from 'next/navigation';
 
 const featureIcons = [Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code];
 
-export default function ProductClientView({ product }: { product: any }) {
+export default function ProductClientView({ product, isLoggedIn, hasLicense }: { product: any, isLoggedIn: boolean, hasLicense: boolean }) {
+  const router = useRouter();
+  const [claiming, setClaiming] = useState(false);
+
   let glowClass = styles.glowGeneric;
   if (product.slug === 'aether') glowClass = styles.glowAether;
   if (product.slug === 'veil') glowClass = styles.glowVeil;
@@ -31,6 +36,25 @@ export default function ProductClientView({ product }: { product: any }) {
       opacity: 1, 
       y: 0,
       transition: { type: 'spring' as const, stiffness: 300, damping: 24 }
+    }
+  };
+
+  const handleClaim = async () => {
+    if (!isLoggedIn) {
+      router.push('/account');
+      return;
+    }
+    
+    setClaiming(true);
+    const result = await claimLicense(product.id);
+    setClaiming(false);
+
+    if (result?.error) {
+      alert(result.error);
+    } else {
+      router.refresh();
+      // Optionally redirect to dashboard or show a success toast
+      alert(`License Claimed: ${result.licenseKey}\nYou can now find this in your Dashboard.`);
     }
   };
 
@@ -70,10 +94,19 @@ export default function ProductClientView({ product }: { product: any }) {
             </motion.p>
             
             <motion.div variants={itemVariants} className={styles.actions}>
-              <MagneticButton variant="primary" style={{ padding: '1rem 2rem' }}>
-                <Download size={20} style={{ marginRight: '0.5rem' }} />
-                Download for Windows
-              </MagneticButton>
+              {hasLicense ? (
+                <MagneticButton variant="primary" style={{ padding: '1rem 2rem' }}>
+                  <Download size={20} style={{ marginRight: '0.5rem' }} />
+                  Download for Windows
+                </MagneticButton>
+              ) : (
+                <div onClick={handleClaim}>
+                  <MagneticButton variant="primary" style={{ padding: '1rem 2rem', cursor: 'pointer' }}>
+                    <Key size={20} style={{ marginRight: '0.5rem' }} />
+                    {claiming ? 'Processing...' : 'Claim Free License'}
+                  </MagneticButton>
+                </div>
+              )}
               <span className={styles.versionInfo}>Version {product.version}</span>
             </motion.div>
           </div>
