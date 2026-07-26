@@ -3,6 +3,7 @@ import Section from '@/components/Section';
 import styles from './page.module.css';
 import { createClient } from '@/utils/supabase/server';
 import ProductShowcase from '@/components/ProductShowcase';
+import LowPolyBackground from '@/components/LowPolyBackground';
 
 export const metadata = {
   title: 'Ecosystem | AntVerse',
@@ -15,6 +16,7 @@ export default async function ProductsPage() {
 
   return (
     <div className={styles.productsContainer}>
+      <LowPolyBackground />
       <Section className={styles.header}>
         <h1 className={styles.title}>The Ecosystem</h1>
         <p className={styles.subtitle}>Discover the latest tools crafted for performance and elegance.</p>
