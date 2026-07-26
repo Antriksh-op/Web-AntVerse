@@ -13,9 +13,9 @@ import { motion } from 'framer-motion';
 const featureIcons = [Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code];
 
 export default function ProductClientView({ product }: { product: any }) {
-  let glowClass = styles.glowStandard;
-  if (product.tier === 'Apex') glowClass = styles.glowApex;
-  if (product.tier === 'Pro') glowClass = styles.glowPro;
+  let glowClass = styles.glowGeneric;
+  if (product.slug === 'aether') glowClass = styles.glowAether;
+  if (product.slug === 'veil') glowClass = styles.glowVeil;
 
   const containerVariants = {
     hidden: { opacity: 0 },

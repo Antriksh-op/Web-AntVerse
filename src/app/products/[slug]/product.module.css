@@ -162,16 +162,16 @@
   pointer-events: none;
 }
 
-.glowApex {
-  background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%);
+.glowAether {
+  background: radial-gradient(circle, rgba(219, 39, 119, 0.15) 0%, rgba(139, 92, 246, 0.1) 40%, rgba(59, 130, 246, 0.05) 70%, transparent 100%);
 }
 
-.glowPro {
-  background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+.glowVeil {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(6, 95, 70, 0.1) 50%, transparent 80%);
 }
 
-.glowStandard {
-  background: radial-gradient(circle, rgba(0,240,255,0.1) 0%, transparent 70%);
+.glowGeneric {
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
 }
 
 /* Tier Badges */
