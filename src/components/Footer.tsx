@@ -6,7 +6,10 @@ export default function Footer() {
     <footer style={{
       borderTop: '1px solid var(--glass-border)',
       padding: '4rem 1.5rem 2rem',
-      marginTop: '6rem'
+      marginTop: '6rem',
+      background: 'var(--background)',
+      position: 'relative',
+      zIndex: 10
     }}>
       <div style={{
         maxWidth: '1200px',

@@ -113,9 +113,9 @@ export default function LowPolyBackground() {
         let intensity = 1 - Math.min(dist / maxDist, 1);
         
         // Base color is dark grey, lights up to lighter grey
-        const r = Math.floor(15 + intensity * 60);
-        const g = Math.floor(15 + intensity * 60);
-        const b = Math.floor(20 + intensity * 60);
+        const r = Math.floor(5 + intensity * 25);
+        const g = Math.floor(5 + intensity * 25);
+        const b = Math.floor(8 + intensity * 30);
         
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
