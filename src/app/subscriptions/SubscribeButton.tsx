@@ -4,32 +4,52 @@ import React, { useState } from 'react';
 import { subscribeTier } from '@/app/actions/subscriptions';
 import MagneticButton from '@/components/MagneticButton';
 import { useRouter } from 'next/navigation';
+import UpiCheckoutModal from '@/components/UpiCheckoutModal';
+import { createClient } from '@/utils/supabase/client';
 
-export default function SubscribeButton({ tier }: { tier: string }) {
-  const [loading, setLoading] = useState(false);
+export default function SubscribeButton({ tier, priceNum }: { tier: string, priceNum: number }) {
+  const [modalOpen, setModalOpen] = useState(false);
   const router = useRouter();
 
-  const handleSubscribe = async () => {
-    setLoading(true);
+  const handleSubscribeClick = async () => {
+    // Check if logged in first before opening modal
+    const supabase = createClient();
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      router.push('/account');
+      return;
+    }
+    
+    setModalOpen(true);
+  };
+
+  const executeSubscription = async () => {
     const result = await subscribeTier(tier);
-    setLoading(false);
 
     if (result.error) {
-      if (result.error.includes('logged in')) {
-        router.push('/account');
-      } else {
-        alert(result.error);
-      }
+      alert(result.error);
     } else {
       router.push('/dashboard');
     }
   };
 
   return (
-    <div onClick={handleSubscribe} style={{ width: '100%' }}>
-      <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
-        {loading ? 'Processing...' : 'Subscribe Now'}
-      </MagneticButton>
-    </div>
+    <>
+      <div onClick={handleSubscribeClick} style={{ width: '100%' }}>
+        <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
+          Subscribe Now
+        </MagneticButton>
+      </div>
+      
+      {modalOpen && (
+        <UpiCheckoutModal 
+          isOpen={modalOpen} 
+          onClose={() => setModalOpen(false)} 
+          title={`${tier} Subscription`}
+          price={priceNum}
+          onSuccess={executeSubscription}
+        />
+      )}
+    </>
   );
 }

@@ -11,12 +11,13 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { claimLicense } from '@/app/actions/licenses';
 import { useRouter } from 'next/navigation';
+import UpiCheckoutModal from '@/components/UpiCheckoutModal';
 
 const featureIcons = [Zap, Shield, Eye, Sparkles, Layout, Globe, Lock, Workflow, Cpu, Code];
 
 export default function ProductClientView({ product, isLoggedIn, hasLicense }: { product: any, isLoggedIn: boolean, hasLicense: boolean }) {
   const router = useRouter();
-  const [claiming, setClaiming] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   let glowClass = styles.glowGeneric;
   if (product.slug === 'aether') glowClass = styles.glowAether;
@@ -39,23 +40,32 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
     }
   };
 
-  const handleClaim = async () => {
+  const handleClaimClick = () => {
     if (!isLoggedIn) {
       router.push('/account');
       return;
     }
-    
-    setClaiming(true);
+    setModalOpen(true);
+  };
+
+  const executeClaim = async () => {
     const result = await claimLicense(product.id);
-    setClaiming(false);
 
     if (result?.error) {
       alert(result.error);
     } else {
       router.refresh();
-      // Optionally redirect to dashboard or show a success toast
       alert(`License Claimed: ${result.licenseKey}\nYou can now find this in your Dashboard.`);
     }
+  };
+
+  // Mock price based on tier, usually this would come from the database
+  const getProductPrice = () => {
+    if (product.tier === 'Standard') return 490;
+    if (product.tier === 'Plus') return 990;
+    if (product.tier === 'Pro') return 1990;
+    if (product.tier === 'Deluxe') return 4990;
+    return 1990; // fallback
   };
 
   return (
@@ -100,10 +110,10 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
                   Download for Windows
                 </MagneticButton>
               ) : (
-                <div onClick={handleClaim}>
+                <div onClick={handleClaimClick}>
                   <MagneticButton variant="primary" style={{ padding: '1rem 2rem', cursor: 'pointer' }}>
                     <Key size={20} style={{ marginRight: '0.5rem' }} />
-                    {claiming ? 'Processing...' : 'Purchase License'}
+                    Purchase License
                   </MagneticButton>
                 </div>
               )}
@@ -178,6 +188,16 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
           })}
         </div>
       </Section>
+      
+      {modalOpen && (
+        <UpiCheckoutModal 
+          isOpen={modalOpen} 
+          onClose={() => setModalOpen(false)} 
+          title={`${product.title} License`}
+          price={getProductPrice()}
+          onSuccess={executeClaim}
+        />
+      )}
     </div>
   );
 }

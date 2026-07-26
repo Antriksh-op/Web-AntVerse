@@ -10,6 +10,7 @@ const plans = [
   {
     name: 'Standard',
     price: '$9',
+    priceNum: 750,
     period: '/mo',
     description: 'Essential tools for getting started.',
     features: ['Access to Standard products', 'Basic support', 'Community access']
@@ -17,6 +18,7 @@ const plans = [
   {
     name: 'Plus',
     price: '$19',
+    priceNum: 1590,
     period: '/mo',
     description: 'Advanced capabilities for professionals.',
     features: ['Access to Standard & Plus products', 'Priority support', 'Early access features', 'Extended limits']
@@ -24,6 +26,7 @@ const plans = [
   {
     name: 'Pro',
     price: '$39',
+    priceNum: 3290,
     period: '/mo',
     description: 'The ultimate ecosystem for power users.',
     features: ['Access to all products up to Pro', '24/7 Dedicated support', 'Beta testing group', 'Unlimited cloud sync', 'API access']
@@ -31,6 +34,7 @@ const plans = [
   {
     name: 'Deluxe',
     price: '$99',
+    priceNum: 8290,
     period: '/mo',
     description: 'Unrestricted access to everything.',
     features: ['Access to ALL products including Apex', 'White-glove onboarding', 'Custom feature requests', 'Enterprise SLA', 'Dedicated account manager']
@@ -70,7 +74,7 @@ export default function SubscriptionsPage() {
               </div>
 
               <div className={styles.cardFooter}>
-                <SubscribeButton tier={plan.name} />
+                <SubscribeButton tier={plan.name} priceNum={plan.priceNum} />
               </div>
             </GlassCard>
           ))}
