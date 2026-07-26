@@ -27,6 +27,13 @@ export default async function DashboardPage() {
     `)
     .eq('user_id', user.id);
 
+  // Fetch active subscription
+  const { data: subscription } = await supabase
+    .from('user_subscriptions')
+    .select('*')
+    .eq('user_id', user.id)
+    .single();
+
   return (
     <div className={styles.container}>
       <Section className={styles.dashboardSection}>
@@ -42,7 +49,20 @@ export default async function DashboardPage() {
           </form>
         </div>
 
-        <h2 className={styles.sectionTitle}>Your Software</h2>
+        {subscription && (
+          <div className={styles.subscriptionSection}>
+            <h2 className={styles.sectionTitle}>Active Plan</h2>
+            <GlassCard className={styles.activeSubCard}>
+              <div className={styles.subContent}>
+                <h3>{subscription.tier} Subscription</h3>
+                <p>You have full access to the ecosystem tier.</p>
+              </div>
+              <span className={styles.statusBadge}>Active</span>
+            </GlassCard>
+          </div>
+        )}
+
+        <h2 className={styles.sectionTitle}>Individual Licenses</h2>
         
         {licenses && licenses.length > 0 ? (
           <div className={styles.licenseGrid}>
@@ -53,8 +73,8 @@ export default async function DashboardPage() {
         ) : (
           <GlassCard className={styles.emptyStateCard}>
             <div className={styles.emptyContent}>
-              <h3 className={styles.emptyTitle}>Your ecosystem is empty</h3>
-              <p className={styles.emptyDesc}>You haven't claimed any software licenses yet.</p>
+              <h3 className={styles.emptyTitle}>No individual licenses</h3>
+              <p className={styles.emptyDesc}>You haven't claimed any standalone software licenses yet.</p>
               <Link href="/products" className={styles.exploreLink}>
                 Explore Ecosystem
               </Link>

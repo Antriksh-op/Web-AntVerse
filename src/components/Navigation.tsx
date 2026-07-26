@@ -11,7 +11,7 @@ import { createClient } from '@/utils/supabase/client';
 
 const navLinks = [
   { name: 'Products', href: '/products' },
-  { name: 'Pricing', href: '/pricing' },
+  { name: 'Subscriptions', href: '/subscriptions' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ];
