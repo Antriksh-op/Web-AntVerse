@@ -72,9 +72,11 @@ export default function HeroSection() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 2.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <MagneticButton variant="primary" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
-              Explore Products
-            </MagneticButton>
+            <Link href="/products" style={{ display: 'inline-block' }}>
+              <MagneticButton variant="primary" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
+                Explore Products
+              </MagneticButton>
+            </Link>
             <MagneticButton variant="glass" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
               Philosophy
             </MagneticButton>
