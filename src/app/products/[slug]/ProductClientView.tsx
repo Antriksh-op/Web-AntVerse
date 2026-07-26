@@ -103,7 +103,7 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
                 <div onClick={handleClaim}>
                   <MagneticButton variant="primary" style={{ padding: '1rem 2rem', cursor: 'pointer' }}>
                     <Key size={20} style={{ marginRight: '0.5rem' }} />
-                    {claiming ? 'Processing...' : 'Claim Free License'}
+                    {claiming ? 'Processing...' : 'Purchase License'}
                   </MagneticButton>
                 </div>
               )}
