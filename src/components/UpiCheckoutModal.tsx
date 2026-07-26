@@ -18,9 +18,8 @@ export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSucc
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  // We are using a dummy UPI ID to protect the developer's phone number
-  // In production, you would swap this with a real UPI ID like 'antverse@ybl'
-  const upiId = 'antverse@fam';
+  // Use environment variable so the phone number doesn't appear in the public GitHub repo
+  const upiId = process.env.NEXT_PUBLIC_UPI_ID || 'antverse@fam';
   const merchantName = 'AntVerse';
   const amount = price.toFixed(2);
   
