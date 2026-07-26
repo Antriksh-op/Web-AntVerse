@@ -38,7 +38,8 @@ export async function claimLicense(productId: string) {
     });
 
   if (insertError) {
-    return { error: 'Failed to claim license. Please try again.' };
+    console.error('Insert error:', insertError);
+    return { error: `Failed to claim license: ${insertError.message}` };
   }
 
   revalidatePath('/dashboard');
