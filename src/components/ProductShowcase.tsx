@@ -84,7 +84,7 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                   <motion.div
                     animate={{ y: [0, -10, 0] }}
                     transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                    style={{ position: 'relative', width: '200px', height: '200px' }}
+                    style={{ position: 'relative', width: '350px', height: '350px' }}
                   >
                     {product.slug === 'aether' || product.slug === 'veil' ? (
                       <Image 
