@@ -98,28 +98,6 @@ export const aetherConfig: ProductConfig = {
       storage: '1 GB SSD space'
     }
   },
-  changelog: [
-    {
-      version: '1.2.0',
-      date: 'July 2026',
-      type: 'Major',
-      changes: [
-        'Introduced Native AI sidebar for instant queries.',
-        'Improved RAM usage by 15% through aggressive background tab suspension.',
-        'Added new glassmorphism UI themes.'
-      ]
-    },
-    {
-      version: '1.1.5',
-      date: 'June 2026',
-      type: 'Patch',
-      changes: [
-        'Fixed an issue with Chrome Web Store extension installation.',
-        'Improved startup speed on older HDDs.',
-        'Security patches for Chromium upstream.'
-      ]
-    }
-  ],
   faq: [
     {
       question: 'Can I install my existing Chrome extensions?',
