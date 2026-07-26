@@ -1,32 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Light Mode Variables */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f3f4f6;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --accent-blue: #00f0ff;
-  --accent-purple: #b534fa;
-  
-  --glass-bg: rgba(255, 255, 255, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-border-gradient: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.1) 100%);
-  --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
-  --glass-blur: blur(24px);
-  --header-bg: rgba(255, 255, 255, 0.85);
-  
-  --ambient-glow-1: rgba(0, 240, 255, 0.4);
-  --ambient-glow-2: rgba(181, 52, 250, 0.35);
-  --hero-glow: rgba(0, 240, 255, 0.1);
-}
-
-[data-theme='dark'] {
-  /* Dark Mode Variables */
+  /* Dark Mode Variables (Default) */
   --bg-primary: #0a0a0a;
   --bg-secondary: #111111;
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
+  --accent-blue: #00f0ff;
+  --accent-purple: #b534fa;
   
   --glass-bg: rgba(20, 20, 20, 0.25);
   --glass-border: rgba(255, 255, 255, 0.12);
@@ -39,6 +20,7 @@
   --ambient-glow-2: rgba(181, 52, 250, 0.12);
   --hero-glow: rgba(0, 240, 255, 0.4);
 }
+
 
 /* Base Reset */
 * {

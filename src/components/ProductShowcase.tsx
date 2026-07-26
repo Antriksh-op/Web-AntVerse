@@ -91,7 +91,7 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                         src={`/images/logos/${product.slug}.png`}
                         alt={`${product.title} Logo`}
                         fill
-                        style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.2))' }}
+                        style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.2))', pointerEvents: 'none' }}
                       />
                     ) : (
                       <Icon size={120} className={styles.mockupIcon} strokeWidth={1} />

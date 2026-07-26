@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import AmbientBackground from "@/components/AmbientBackground";
@@ -29,12 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${outfit.variable} antialiased`} data-theme="dark">
-        <ThemeProvider>
-          <AmbientBackground />
-          <Navigation />
-          <main>{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <AmbientBackground />
+        <Navigation />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

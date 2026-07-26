@@ -4,8 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Moon, Sun, User } from 'lucide-react';
-import { useTheme } from './theme-provider';
+import { Menu, X, User } from 'lucide-react';
 import styles from './Navigation.module.css';
 import clsx from 'clsx';
 import { createClient } from '@/utils/supabase/client';
@@ -21,7 +20,6 @@ export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -77,9 +75,6 @@ export default function Navigation() {
 
           {/* Actions */}
           <div className={styles.actions}>
-            <button onClick={toggleTheme} className={styles.iconButton} aria-label="Toggle Theme">
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
             <Link href={isLoggedIn ? "/dashboard" : "/account"} className={styles.accountButton}>
               <User size={18} />
               <span>{isLoggedIn ? "Dashboard" : "Account"}</span>
