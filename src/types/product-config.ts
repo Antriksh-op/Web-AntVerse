@@ -13,6 +13,7 @@ export interface ProductFeature {
 export interface ProductGalleryImage {
   image: string;
   compareImage?: string; // If set, renders a comparison slider instead of a single image
+  aspectRatio?: string; // Set custom aspect ratio (e.g. '16/9', '9/16') to prevent cropping
   title: string;
   description: string;
 }
