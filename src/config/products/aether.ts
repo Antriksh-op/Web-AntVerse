@@ -60,9 +60,7 @@ export const aetherConfig: ProductConfig = {
     {
       title: 'Cleanest and Refined Browser Ever',
       description: 'We rebuilt the rendering pipeline to prioritize active tabs and aggressively suspend inactive ones. The result is a browser that uses 40% less RAM than traditional Chromium browsers while feeling twice as fast. Whether you have 5 tabs or 500, Aether stays responsive.',
-      image: '/images/products/aether/feature-1.png',
-      ctaText: 'Read the Performance Benchmark',
-      ctaLink: '#'
+      image: '/images/products/aether/feature-1.png'
     },
     {
       title: 'Aether AI',
