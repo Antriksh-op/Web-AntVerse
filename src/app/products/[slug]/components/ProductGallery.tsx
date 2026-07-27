@@ -60,8 +60,8 @@ function ComparisonSlider({ before, after, aspectRatio }: { before: string; afte
       }}
     >
       {/* Before image (full) */}
-      <div style={{ position: 'absolute', inset: 0 }}>
-        <Image src={before} alt="Before" fill style={{ objectFit: 'contain' }} priority />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <Image src={before} alt="Before" fill style={{ objectFit: 'contain' }} priority draggable={false} />
       </div>
 
       {/* After image (clipped) */}
@@ -71,9 +71,10 @@ function ComparisonSlider({ before, after, aspectRatio }: { before: string; afte
           inset: 0,
           clipPath: `inset(0 0 0 ${position}%)`,
           transition: isDragging ? 'none' : 'clip-path 0.05s',
+          pointerEvents: 'none',
         }}
       >
-        <Image src={after} alt="After" fill style={{ objectFit: 'contain' }} priority />
+        <Image src={after} alt="After" fill style={{ objectFit: 'contain' }} priority draggable={false} />
       </div>
 
       {/* Divider line */}
