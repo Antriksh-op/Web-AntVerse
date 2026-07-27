@@ -8,7 +8,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Zap, Code, Component, Shield, Cpu } from 'lucide-react';
 
-const IconMap: Record<string, React.ElementType> = {
+const IconMap: Record<string, any> = {
   Zap,
   Code,
   Component,

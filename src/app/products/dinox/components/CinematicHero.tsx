@@ -1,0 +1,57 @@
+'use client';
+import React, { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import Image from 'next/image';
+
+export default function CinematicHero() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    if (!containerRef.current || !logoRef.current || !textRef.current) return;
+
+    gsap.to(logoRef.current, {
+      scale: 1.5,
+      y: 100,
+      opacity: 0,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      }
+    });
+
+    gsap.to(textRef.current, {
+      y: -100,
+      opacity: 0,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      }
+    });
+  }, []);
+
+  return (
+    <section ref={containerRef} style={{ height: '150vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+      {/* Stone Cave Environment Representation */}
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.9))', zIndex: 1 }} />
+      
+      <div ref={logoRef} style={{ zIndex: 2, position: 'relative', width: '300px', height: '300px', filter: 'drop-shadow(0 0 30px rgba(79, 172, 254, 0.4))' }}>
+        <Image src="/images/logos/dinox.png" alt="DinoX" fill style={{ objectFit: 'contain' }} />
+      </div>
+
+      <div ref={textRef} style={{ zIndex: 2, marginTop: '2rem', textAlign: 'center' }}>
+        <h1 style={{ fontSize: '3rem', letterSpacing: '8px', textTransform: 'uppercase', background: 'linear-gradient(to right, #4facfe, #00f2fe)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          Enter the World
+        </h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', marginTop: '1rem' }}>Scroll to explore</p>
+      </div>
+    </section>
+  );
+}
