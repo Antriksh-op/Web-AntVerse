@@ -14,6 +14,7 @@ export interface ProductGalleryImage {
   image: string;
   compareImage?: string; // If set, renders a comparison slider instead of a single image
   aspectRatio?: string; // Set custom aspect ratio (e.g. '16/9', '9/16') to prevent cropping
+  width?: string; // Set a custom CSS width for the card (e.g. '800px', '350px')
   title: string;
   description: string;
 }

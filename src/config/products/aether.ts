@@ -44,6 +44,7 @@ export const aetherConfig: ProductConfig = {
       image: '/images/products/aether/light-mode.png',
       compareImage: '/images/products/aether/dark-mode.png',
       aspectRatio: '16/10',
+      width: '800px',
       title: 'Light and Dark Mode',
       description: 'Aether adapts to your environment. Switch effortlessly between a crisp, clean Light Mode and a refined, eye-friendly Dark Mode — beautifully crafted for every time of day.'
     },
@@ -51,6 +52,7 @@ export const aetherConfig: ProductConfig = {
       image: '/images/products/aether/ai-light.png',
       compareImage: '/images/products/aether/ai-dark.png',
       aspectRatio: '434/833',
+      width: '350px',
       title: 'Aether AI',
       description: 'Your AI co-pilot is always a click away. Powered by the Google Gemini API, Aether AI answers questions, summarizes pages, and helps you think — all without leaving your browser.'
     }

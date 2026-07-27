@@ -49,9 +49,7 @@ function ComparisonSlider({ before, after, aspectRatio }: { before: string; afte
       onTouchEnd={handleTouchEnd}
       style={{
         position: 'relative',
-        width: '85vw',
-        maxWidth: '1200px',
-        maxHeight: '70vh',
+        width: '100%',
         aspectRatio: aspectRatio,
         borderRadius: '16px',
         overflow: 'hidden',
@@ -143,7 +141,7 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
 
       <div style={{
         display: 'flex',
-        gap: '3rem',
+        gap: '2rem',
         padding: '1rem 5%',
         overflowX: 'auto',
         alignItems: 'flex-start',
@@ -159,6 +157,8 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: i * 0.1, duration: 0.6 }}
             style={{
+              width: img.width || '800px',
+              maxWidth: '85vw',
               flexShrink: 0,
               scrollSnapAlign: 'center',
               display: 'flex',
@@ -171,9 +171,7 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
             ) : (
               <div style={{
                 position: 'relative',
-                width: '85vw',
-                maxWidth: '1200px',
-                maxHeight: '70vh',
+                width: '100%',
                 aspectRatio: img.aspectRatio || '16/9',
                 borderRadius: '16px',
                 overflow: 'hidden',
@@ -184,7 +182,7 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
                 <Image src={img.image} alt={img.title} fill style={{ objectFit: 'cover' }} />
               </div>
             )}
-            <div style={{ maxWidth: '85vw' }}>
+            <div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.2rem' }}>{img.title}</h3>
               <p style={{ color: 'var(--text-secondary)' }}>{img.description}</p>
             </div>
