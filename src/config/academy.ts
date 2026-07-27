@@ -7,11 +7,11 @@ export const academyConfig: AcademyConfig = {
     description: 'Discover interactive learning experiences, software education, practical projects, and future technologies—all within the AntVerse ecosystem.',
     primaryCta: {
       text: 'Explore Learning',
-      link: '#categories'
+      link: '#platforms'
     },
     secondaryCta: {
-      text: 'Browse Platforms',
-      link: '#platforms'
+      text: 'View More Products',
+      link: '/products'
     }
   },
   platforms: [
@@ -182,10 +182,10 @@ export const academyConfig: AcademyConfig = {
     }
   ],
   statistics: [
-    { label: 'Active Students', value: '12', suffix: 'K+' },
-    { label: 'Interactive Courses', value: '45', suffix: '+' },
-    { label: 'Learning Hours', value: '1.2', suffix: 'M' },
-    { label: 'Certifications Issued', value: '3,400', suffix: '+' }
+    { label: 'Active Students', value: 'N/A', suffix: '' },
+    { label: 'Interactive Courses', value: 'N/A', suffix: '' },
+    { label: 'Learning Hours', value: 'N/A', suffix: '' },
+    { label: 'Certifications Issued', value: 'N/A', suffix: '' }
   ],
   community: {
     title: 'Learn Together',

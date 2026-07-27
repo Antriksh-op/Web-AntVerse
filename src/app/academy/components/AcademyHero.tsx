@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import MagneticButton from '@/components/MagneticButton';
 import Section from '@/components/Section';
+import Link from 'next/link';
 
 export default function AcademyHero({ config }: { config: any }) {
   return (
@@ -28,17 +29,28 @@ export default function AcademyHero({ config }: { config: any }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           style={{ 
-            display: 'inline-block', 
-            padding: '0.5rem 1rem', 
-            background: 'rgba(255,255,255,0.1)', 
+            display: 'inline-flex', 
+            alignItems: 'center',
+            gap: '0.75rem',
+            padding: '0.5rem 1.25rem', 
+            background: 'rgba(255,255,255,0.05)', 
+            border: '1px solid rgba(0, 255, 100, 0.2)',
             borderRadius: '20px', 
-            fontSize: '0.9rem', 
+            fontSize: '1rem', 
             textTransform: 'uppercase', 
             letterSpacing: '2px', 
             marginBottom: '2rem',
-            color: '#a0a0a0'
+            color: '#fff',
+            boxShadow: '0 0 15px rgba(0, 255, 100, 0.2)'
           }}
         >
+          <span style={{ 
+            width: '8px', 
+            height: '8px', 
+            borderRadius: '50%', 
+            backgroundColor: '#00ff66',
+            boxShadow: '0 0 10px #00ff66'
+          }}></span>
           {config.title}
         </motion.div>
 
@@ -75,12 +87,16 @@ export default function AcademyHero({ config }: { config: any }) {
           transition={{ delay: 0.5 }}
           style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}
         >
-          <MagneticButton variant="primary" style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem', background: 'linear-gradient(45deg, #4facfe 0%, #00f2fe 100%)', border: 'none' }}>
-            {config.primaryCta.text}
-          </MagneticButton>
-          <MagneticButton variant="glass" style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem', background: 'rgba(255,255,255,0.05)' }}>
-            {config.secondaryCta.text}
-          </MagneticButton>
+          <Link href={config.primaryCta.link} style={{ textDecoration: 'none' }}>
+            <MagneticButton variant="primary" style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem', background: 'linear-gradient(45deg, #4facfe 0%, #00f2fe 100%)', border: 'none' }}>
+              {config.primaryCta.text}
+            </MagneticButton>
+          </Link>
+          <Link href={config.secondaryCta.link} style={{ textDecoration: 'none' }}>
+            <MagneticButton variant="glass" style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem', background: 'rgba(255,255,255,0.05)' }}>
+              {config.secondaryCta.text}
+            </MagneticButton>
+          </Link>
         </motion.div>
       </motion.div>
     </Section>

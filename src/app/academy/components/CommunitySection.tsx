@@ -63,22 +63,22 @@ export default function CommunitySection({ community }: { community: any }) {
           style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'center' }}
         >
           {community.forumsLink && (
-            <MagneticButton variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <MagneticButton onClick={() => alert("Forums: Coming Soon...")} variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <MessageSquare size={20} color="#00f2fe" /> Forums
             </MagneticButton>
           )}
           {community.studyGroupsLink && (
-            <MagneticButton variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <MagneticButton onClick={() => alert("Study Groups: Coming Soon...")} variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <Users size={20} color="#00f2fe" /> Study Groups
             </MagneticButton>
           )}
           {community.discordLink && (
-            <MagneticButton variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <MagneticButton onClick={() => alert("Discord Server: Coming Soon...")} variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <Disc size={20} color="#00f2fe" /> Discord Server
             </MagneticButton>
           )}
           {community.eventsLink && (
-            <MagneticButton variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <MagneticButton onClick={() => alert("Events: Coming Soon...")} variant="glass" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <Calendar size={20} color="#00f2fe" /> Events
             </MagneticButton>
           )}

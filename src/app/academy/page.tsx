@@ -14,7 +14,6 @@ export default function AcademyPage() {
       minHeight: '100vh', 
       width: '100%', 
       position: 'relative',
-      backgroundColor: '#050505',
       overflow: 'hidden',
       color: '#fff'
     }}>
