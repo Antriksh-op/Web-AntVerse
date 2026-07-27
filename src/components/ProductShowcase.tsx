@@ -60,9 +60,11 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                     Discover {product.title}
                   </MagneticButton>
                 </Link>
-                <MagneticButton variant="glass" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
-                  Download
-                </MagneticButton>
+                {product.slug !== 'aether' && product.slug !== 'veil' && (
+                  <MagneticButton variant="glass" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
+                    Download
+                  </MagneticButton>
+                )}
               </div>
             </div>
 
