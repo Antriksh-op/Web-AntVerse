@@ -6,19 +6,28 @@ import { Check, Send } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 import styles from './ContactForm.module.css';
 
+import { submitContactQuery } from '@/app/actions/contact';
+
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMsg('');
     
-    // Simulate network request
-    setTimeout(() => {
-      setIsSubmitting(false);
+    const formData = new FormData(e.currentTarget);
+    const result = await submitContactQuery(formData);
+    
+    setIsSubmitting(false);
+
+    if (result.success) {
       setIsSubmitted(true);
-    }, 1500);
+    } else {
+      setErrorMsg(result.error || 'Something went wrong.');
+    }
   };
 
   return (
@@ -35,22 +44,28 @@ export default function ContactForm() {
             transition={{ duration: 0.4 }}
           >
             <div className={styles.inputGroup}>
-              <input type="text" id="name" className={styles.input} placeholder="John Doe" required />
+              <input name="name" type="text" id="name" className={styles.input} placeholder="John Doe" required />
               <label htmlFor="name" className={styles.label}>Full Name</label>
             </div>
             
             <div className={styles.inputGroup}>
-              <input type="email" id="email" className={styles.input} placeholder="john@example.com" required />
+              <input name="email" type="email" id="email" className={styles.input} placeholder="john@example.com" required />
               <label htmlFor="email" className={styles.label}>Email Address</label>
             </div>
 
+            {errorMsg && (
+              <div style={{ color: '#ff5f56', fontSize: '0.9rem', textAlign: 'center', marginBottom: '1rem', background: 'rgba(255, 95, 86, 0.1)', padding: '0.5rem', borderRadius: '8px' }}>
+                {errorMsg}
+              </div>
+            )}
+            
             <div className={styles.inputGroup}>
-              <input type="tel" id="phone" className={styles.input} placeholder="+1 (555) 000-0000" />
+              <input name="phone" type="tel" id="phone" className={styles.input} placeholder="+1 (555) 000-0000" />
               <label htmlFor="phone" className={styles.label}>Phone Number (Optional)</label>
             </div>
             
             <div className={styles.inputGroup}>
-              <textarea id="message" className={`${styles.input} ${styles.textarea}`} placeholder="How can we help you?" required />
+              <textarea name="message" id="message" className={`${styles.input} ${styles.textarea}`} placeholder="How can we help you?" required />
               <label htmlFor="message" className={styles.label}>Your Query</label>
             </div>
 
