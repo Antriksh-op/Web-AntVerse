@@ -1,90 +1,75 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 
 export default function InteractiveBackground() {
-  const [isTyping, setIsTyping] = useState(false);
-
-  // Springs for smooth, physics-based movement that trails behind the mouse
-  const springConfig = { damping: 25, stiffness: 100, mass: 1 };
-  const mouseX = useSpring(0, springConfig);
-  const mouseY = useSpring(0, springConfig);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     // Only run on client
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !canvasRef.current) return;
 
-    // Start near the center
-    mouseX.set(0);
-    mouseY.set(0);
+    let fluidInstance: any;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      // Normalize to center 0,0 so the orb follows the cursor
-      // We subtract half width/height so that 0,0 is the center of the screen
-      mouseX.set(e.clientX - window.innerWidth / 2);
-      mouseY.set(e.clientY - window.innerHeight / 2);
-    };
-
-    let typingTimeout: NodeJS.Timeout;
-    const handleKeyDown = () => {
-      setIsTyping(true);
-      clearTimeout(typingTimeout);
-      // Revert after 300ms of no typing
-      typingTimeout = setTimeout(() => setIsTyping(false), 300);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('keydown', handleKeyDown);
+    // Dynamically import webgl-fluid to avoid SSR issues
+    import('webgl-fluid').then((module) => {
+      const fluid = module.default;
+      
+      if (canvasRef.current) {
+        fluidInstance = fluid(canvasRef.current, {
+          IMMEDIATE: true, // Trigger immediately on mouse move
+          TRIGGER: 'hover', // Can be 'hover' or 'click'
+          SIM_RESOLUTION: 128,
+          DYE_RESOLUTION: 1024,
+          CAPTURE_RESOLUTION: 512,
+          DENSITY_DISSIPATION: 1,
+          VELOCITY_DISSIPATION: 0.2,
+          PRESSURE: 0.8,
+          PRESSURE_ITERATIONS: 20,
+          CURL: 30,
+          SPLAT_RADIUS: 0.25,
+          SPLAT_FORCE: 6000,
+          SHADING: true,
+          COLORFUL: true,
+          COLOR_UPDATE_SPEED: 10,
+          PAUSED: false,
+          BACK_COLOR: { r: 10, g: 10, b: 10 }, // Very dark grey, almost black, matches AntVerse theme
+          TRANSPARENT: false,
+          BLOOM: true,
+          BLOOM_ITERATIONS: 8,
+          BLOOM_RESOLUTION: 256,
+          BLOOM_INTENSITY: 0.8,
+          BLOOM_THRESHOLD: 0.6,
+          BLOOM_SOFT_KNEE: 0.7,
+          SUNRAYS: true,
+          SUNRAYS_RESOLUTION: 196,
+          SUNRAYS_WEIGHT: 1.0,
+        });
+      }
+    });
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('keydown', handleKeyDown);
-      clearTimeout(typingTimeout);
+      // Clean up the canvas if the component unmounts
+      if (fluidInstance && typeof fluidInstance.destroy === 'function') {
+        fluidInstance.destroy();
+      }
     };
-  }, [mouseX, mouseY]);
+  }, []);
 
   return (
     <div style={{
       position: 'fixed',
       inset: 0,
-      zIndex: 0, // Behind everything
+      zIndex: -1, // Behind everything
       overflow: 'hidden',
-      pointerEvents: 'none'
     }}>
-      {/* Subtle grid background to add depth */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
-        opacity: 0.6,
-      }} />
-
-      {/* Mouse following glow orb */}
-      <motion.div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          width: '700px',
-          height: '700px',
-          marginLeft: '-350px', // center offset
-          marginTop: '-350px', // center offset
-          background: 'radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(138, 43, 226, 0.15) 40%, rgba(0,0,0,0) 70%)',
-          borderRadius: '50%',
-          filter: 'blur(80px)',
-          x: mouseX,
-          y: mouseY,
-        }}
-        animate={{
-          scale: isTyping ? 1.3 : 1,
-          opacity: isTyping ? 0.9 : 0.6,
-        }}
-        transition={{
-          scale: { type: 'spring', damping: 15 },
-          opacity: { duration: 0.2 }
-        }}
+      <canvas 
+        ref={canvasRef} 
+        style={{ 
+          width: '100vw', 
+          height: '100vh', 
+          display: 'block'
+        }} 
       />
     </div>
   );
