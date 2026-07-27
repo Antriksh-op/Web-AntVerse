@@ -12,6 +12,7 @@ export interface ProductFeature {
 
 export interface ProductGalleryImage {
   image: string;
+  compareImage?: string; // If set, renders a comparison slider instead of a single image
   title: string;
   description: string;
 }

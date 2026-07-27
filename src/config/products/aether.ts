@@ -41,19 +41,15 @@ export const aetherConfig: ProductConfig = {
   ],
   gallery: [
     {
-      image: '/images/products/aether/screenshot-1.png',
-      title: 'Minimalist Interface',
-      description: 'A clean, distraction-free design that lets your content shine.'
+      image: '/images/products/aether/light-mode.png',
+      compareImage: '/images/products/aether/dark-mode.png',
+      title: 'Light and Dark Mode',
+      description: 'Aether adapts to your environment. Switch effortlessly between a crisp, clean Light Mode and a refined, eye-friendly Dark Mode — beautifully crafted for every time of day.'
     },
     {
-      image: '/images/products/aether/screenshot-2.png',
-      title: 'AI Command Center',
-      description: 'Access powerful AI tools instantly with a simple keyboard shortcut.'
-    },
-    {
-      image: '/images/products/aether/screenshot-3.png',
-      title: 'Workspaces in Action',
-      description: 'Keep your personal and professional life separated but easily accessible.'
+      image: '/images/products/aether/ai-dark.png',
+      title: 'Aether AI',
+      description: 'Your AI co-pilot is always a click away. Powered by the Google Gemini API, Aether AI answers questions, summarizes pages, and helps you think — all without leaving your browser.'
     }
   ],
   highlights: [
