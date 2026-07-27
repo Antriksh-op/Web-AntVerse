@@ -14,8 +14,8 @@ export default function InteractiveBackground() {
       const WebGLFluid = module.default;
       
       if (canvasRef.current) {
-        // webgl-fluid-enhanced typically uses a constructor or default function
-        fluidInstance = new WebGLFluid(canvasRef.current, {
+        // webgl-fluid-enhanced exports a function, not a class
+        fluidInstance = WebGLFluid(canvasRef.current, {
           IMMEDIATE: true,
           TRIGGER: 'hover',
           SIM_RESOLUTION: 128,
