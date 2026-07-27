@@ -7,12 +7,11 @@ import * as THREE from 'three';
 function AmbientParticles() {
   const ref = useRef<any>(null);
   const [positions] = React.useState(() => {
-    const count = 40000;
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 40;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 40;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 40;
+    const arr = new Float32Array(5000 * 3);
+    for (let i = 0; i < 5000; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * 20;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 20;
     }
     return arr;
   });
