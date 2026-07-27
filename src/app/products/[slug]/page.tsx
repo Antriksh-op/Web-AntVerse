@@ -2,9 +2,14 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
 import ProductClientView from './ProductClientView';
+import DinoXPage from '../dinox/page';
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  
+  if (slug === 'dinox') {
+    return <DinoXPage />;
+  }
   
   const supabase = await createClient();
   const { data: product } = await supabase
