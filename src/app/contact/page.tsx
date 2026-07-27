@@ -68,7 +68,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.infoText}>
                   <span className={styles.infoLabel}>General Inquiries</span>
-                  <a href="mailto:contact@antverse.com" className={styles.infoValue}>contact@antverse.com</a>
+                  <a href="mailto:antverseofficial@gmail.com" className={styles.infoValue}>antverseofficial@gmail.com</a>
                 </div>
               </div>
               
@@ -78,7 +78,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.infoText}>
                   <span className={styles.infoLabel}>Support</span>
-                  <a href="mailto:support@antverse.com" className={styles.infoValue}>support@antverse.com</a>
+                  <a href="mailto:antverseofficial@gmail.com" className={styles.infoValue}>antverseofficial@gmail.com</a>
                 </div>
               </div>
 
@@ -88,7 +88,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.infoText}>
                   <span className={styles.infoLabel}>Headquarters</span>
-                  <span className={styles.infoValue}>Silicon Valley, CA</span>
+                  <span className={styles.infoValue}>Delhi, India</span>
                 </div>
               </div>
             </div>
