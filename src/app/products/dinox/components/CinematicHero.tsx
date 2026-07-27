@@ -48,9 +48,9 @@ export default function CinematicHero() {
 
       <div ref={textRef} style={{ zIndex: 2, marginTop: '2rem', textAlign: 'center' }}>
         <h1 style={{ fontSize: '3rem', letterSpacing: '8px', textTransform: 'uppercase', background: 'linear-gradient(to right, #4facfe, #00f2fe)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          Enter the World
+          Awaken Your Universe
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', marginTop: '1rem' }}>Scroll to explore</p>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', marginTop: '1rem', letterSpacing: '2px', textTransform: 'uppercase' }}>Descend to begin your evolution</p>
       </div>
     </section>
   );
