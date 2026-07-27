@@ -122,13 +122,9 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
                   Download for Windows
                 </MagneticButton>
               ) : (
-                <div onClick={product.slug === 'aether' ? () => alert('Coming Soon...') : handleClaimClick}>
+                <div onClick={product.slug === 'aether' ? () => alert('Coming Soon... Aether is currently under development.') : handleClaimClick}>
                   <MagneticButton variant="primary" style={{ padding: '1rem 2rem', cursor: 'pointer' }}>
-                    {product.slug === 'aether' ? (
-                      <span style={{ fontSize: '1rem' }}>Coming Soon... Aether is currently under development.</span>
-                    ) : (
-                      <><Key size={20} style={{ marginRight: '0.5rem' }} />Purchase License</>
-                    )}
+                    <Key size={20} style={{ marginRight: '0.5rem' }} />Purchase License
                   </MagneticButton>
                 </div>
               )}
