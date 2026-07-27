@@ -134,7 +134,7 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
   if (!images || images.length === 0) return null;
 
   return (
-    <Section style={{ padding: '4rem 0', maxWidth: '100%', overflow: 'hidden' }}>
+    <Section style={{ padding: '4rem 0', maxWidth: '100%' }}>
       <div style={{ padding: '0 5%' }}>
         <h2 style={{ fontSize: '2rem', marginBottom: '3rem', textAlign: 'center' }}>In Action</h2>
       </div>
@@ -142,12 +142,16 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
       <div style={{
         display: 'flex',
         gap: '2rem',
-        padding: '1rem 5%',
+        padding: '1rem 5% 1rem calc(5% + 0px)',
+        paddingRight: '5%',
         overflowX: 'auto',
+        overflowY: 'visible',
         alignItems: 'flex-start',
         scrollSnapType: 'x mandatory',
         WebkitOverflowScrolling: 'touch',
         scrollbarWidth: 'none',
+        /* Ensure last item is not cut off */
+        boxSizing: 'border-box',
       }}>
         {images.map((img, i) => (
           <motion.div
