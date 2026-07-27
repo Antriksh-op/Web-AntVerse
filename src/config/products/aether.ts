@@ -59,13 +59,16 @@ export const aetherConfig: ProductConfig = {
   highlights: [
     {
       title: 'Customizable Bookmarks',
-      description: 'Organize your digital life with unprecedented flexibility. Aether\'s advanced bookmarking system lets you tag, categorize, and visually arrange your favorite sites. Never lose track of an important resource again with intelligent search and customizable folders.',
-      image: '/images/products/aether/feature-1.png'
+      description: "Organize your digital life with unprecedented flexibility. Aether's advanced bookmarking system lets you tag, categorize, and visually arrange your favorite sites. Never lose track of an important resource again with intelligent search and customizable folders.",
+      image: '/images/products/aether/bookmarks-light.png',
+      compareImage: '/images/products/aether/bookmarks-dark.png',
+      aspectRatio: '888/799'
     },
     {
       title: 'Aether AI',
-      description: 'Powered by the Google Gemini API, Aether AI is seamlessly integrated directly into your browsing experience. Say goodbye to constantly switching tabs to ask ChatGPT questions—get lightning-fast summaries, translations, and deep explanations right where you need them.',
-      image: '/images/products/aether/feature-2.png'
+      description: "Powered by the Google Gemini API, Aether AI is seamlessly integrated directly into your browsing experience. Say goodbye to constantly switching tabs to ask ChatGPT questions—get lightning-fast summaries, translations, and deep explanations right where you need them.",
+      image: '/images/products/aether/ai-globe.png',
+      aspectRatio: '1024/682'
     }
   ],
   specifications: {

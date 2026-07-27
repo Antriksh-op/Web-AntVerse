@@ -23,6 +23,8 @@ export interface ProductHighlight {
   title: string;
   description: string;
   image: string;
+  compareImage?: string;
+  aspectRatio?: string;
   ctaText?: string;
   ctaLink?: string;
 }

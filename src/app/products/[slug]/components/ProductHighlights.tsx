@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ProductHighlight } from '@/types/product-config';
 import Section from '@/components/Section';
 import { ArrowRight } from 'lucide-react';
+import ComparisonSlider from './ComparisonSlider';
 
 export default function ProductHighlights({ highlights }: { highlights: ProductHighlight[] }) {
   if (!highlights || highlights.length === 0) return null;
@@ -55,28 +56,37 @@ export default function ProductHighlights({ highlights }: { highlights: ProductH
               </motion.div>
 
               <motion.div 
-                style={{ flex: '1 1 400px' }}
+                style={{ flex: '1 1 400px', display: 'flex', flexDirection: 'column' }}
                 initial={{ opacity: 0, x: isEven ? 50 : -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.6 }}
               >
-                <div style={{ 
-                  position: 'relative', 
-                  width: '100%', 
-                  aspectRatio: '4/3', 
-                  borderRadius: '24px', 
-                  overflow: 'hidden',
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid var(--glass-border)'
-                }}>
-                  <Image 
-                    src={highlight.image} 
-                    alt={highlight.title} 
-                    fill 
-                    style={{ objectFit: 'cover' }} 
+                {highlight.compareImage ? (
+                  <ComparisonSlider 
+                    before={highlight.image} 
+                    after={highlight.compareImage} 
+                    aspectRatio={highlight.aspectRatio || '16/9'} 
                   />
-                </div>
+                ) : (
+                  <div style={{ 
+                    position: 'relative', 
+                    width: '100%', 
+                    aspectRatio: highlight.aspectRatio || '16/9',
+                    borderRadius: '24px',
+                    overflow: 'hidden',
+                    border: '1px solid var(--glass-border)',
+                    boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
+                    background: 'rgba(255,255,255,0.02)'
+                  }}>
+                    <Image 
+                      src={highlight.image} 
+                      alt={highlight.title} 
+                      fill 
+                      style={{ objectFit: 'cover' }} 
+                    />
+                  </div>
+                )}
               </motion.div>
             </div>
           );
