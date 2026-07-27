@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { X, QrCode, Smartphone, Loader2, CheckCircle2 } from 'lucide-react';
@@ -17,6 +17,17 @@ interface UpiCheckoutModalProps {
 export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSuccess }: UpiCheckoutModalProps) {
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setShowButton(false);
+      const timer = setTimeout(() => {
+        setShowButton(true);
+      }, 90000); // 90 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
 
   // Use environment variable so the phone number doesn't appear in the public GitHub repo
   const upiId = process.env.NEXT_PUBLIC_UPI_ID || 'antverse@fam';
@@ -127,17 +138,26 @@ export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSucc
                   </p>
                 </div>
 
-                <div style={{ width: '100%' }} onClick={!verifying ? handleVerification : undefined}>
-                  <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
-                    {verifying ? (
-                      <>
-                        <Loader2 size={20} className="animate-spin" style={{ marginRight: '0.5rem' }} />
-                        Verifying Payment...
-                      </>
-                    ) : (
-                      'I have paid ₹' + amount
-                    )}
-                  </MagneticButton>
+                <div style={{ width: '100%', height: '56px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {showButton ? (
+                    <div style={{ width: '100%' }} onClick={!verifying ? handleVerification : undefined}>
+                      <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
+                        {verifying ? (
+                          <>
+                            <Loader2 size={20} className="animate-spin" style={{ marginRight: '0.5rem' }} />
+                            Verifying Payment...
+                          </>
+                        ) : (
+                          'I have paid ₹' + amount
+                        )}
+                      </MagneticButton>
+                    </div>
+                  ) : (
+                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Loader2 size={16} className="animate-spin" />
+                      Listening for payment...
+                    </div>
+                  )}
                 </div>
               </>
             ) : (
