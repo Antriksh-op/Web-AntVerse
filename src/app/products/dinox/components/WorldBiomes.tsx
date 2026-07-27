@@ -41,7 +41,6 @@ export default function WorldBiomes({ universes }: { universes: any[] }) {
               <span style={{ padding: '0.5rem 1rem', background: u.color || 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem', color: u.color ? '#fff' : 'inherit' }}>{u.difficulty}</span>
               <span style={{ padding: '0.5rem 1rem', background: u.color || 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem', color: u.color ? '#fff' : 'inherit' }}>{u.missionCount}</span>
             </div>
-            <MagneticButton variant="primary" style={{ padding: '1rem 3rem', fontSize: '1.2rem' }}>{u.ctaText}</MagneticButton>
           </GlassCard>
         </section>
       ))}
