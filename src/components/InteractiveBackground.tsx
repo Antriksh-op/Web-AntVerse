@@ -3,71 +3,73 @@
 import React, { useEffect, useRef } from 'react';
 
 export default function InteractiveBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !canvasRef.current) return;
+    if (typeof window === 'undefined' || !containerRef.current) return;
 
     let fluidInstance: any;
 
+    // webgl-fluid-enhanced takes an HTMLElement container (not a canvas)
+    // and uses camelCase config properties
     import('webgl-fluid-enhanced').then((module) => {
-      const WebGLFluid = module.default;
-      
-      if (canvasRef.current) {
-        // webgl-fluid-enhanced exports a function, not a class
-        fluidInstance = WebGLFluid(canvasRef.current, {
-          IMMEDIATE: true,
-          TRIGGER: 'hover',
-          SIM_RESOLUTION: 128,
-          DYE_RESOLUTION: 1024,
-          DENSITY_DISSIPATION: 1,
-          VELOCITY_DISSIPATION: 0.2,
-          PRESSURE: 0.8,
-          PRESSURE_ITERATIONS: 20,
-          CURL: 30,
-          SPLAT_RADIUS: 0.25,
-          SPLAT_FORCE: 6000,
-          SHADING: true,
-          COLORFUL: true,
-          COLOR_UPDATE_SPEED: 10,
-          PAUSED: false,
-          BACK_COLOR: { r: 10, g: 10, b: 10 },
-          TRANSPARENT: false, // Ensure it draws its own background
-          BLOOM: true,
-          BLOOM_ITERATIONS: 8,
-          BLOOM_RESOLUTION: 256,
-          BLOOM_INTENSITY: 0.8,
-          BLOOM_THRESHOLD: 0.6,
-          BLOOM_SOFT_KNEE: 0.7,
-          SUNRAYS: true,
-          SUNRAYS_RESOLUTION: 196,
-          SUNRAYS_WEIGHT: 1.0,
+      const WebGLFluidEnhanced = module.default;
+
+      if (containerRef.current) {
+        fluidInstance = new WebGLFluidEnhanced(containerRef.current);
+
+        fluidInstance.setConfig({
+          simResolution: 128,
+          dyeResolution: 1024,
+          captureResolution: 512,
+          densityDissipation: 1,
+          velocityDissipation: 0.2,
+          pressure: 0.8,
+          pressureIterations: 20,
+          curl: 30,
+          splatRadius: 0.25,
+          splatForce: 6000,
+          shading: true,
+          colorful: true,
+          colorUpdateSpeed: 10,
+          hover: true,
+          backgroundColor: '#0a0a0a',
+          transparent: false,
+          brightness: 0.5,
+          bloom: true,
+          bloomIterations: 8,
+          bloomResolution: 256,
+          bloomIntensity: 0.8,
+          bloomThreshold: 0.6,
+          bloomSoftKnee: 0.7,
+          sunrays: true,
+          sunraysResolution: 196,
+          sunraysWeight: 1.0,
         });
+
+        fluidInstance.start();
       }
-    }).catch(err => console.error("Fluid sim failed to load:", err));
+    }).catch(err => console.error('Fluid sim failed to load:', err));
 
     return () => {
-      if (fluidInstance && typeof fluidInstance.destroy === 'function') {
-        fluidInstance.destroy();
+      if (fluidInstance && typeof fluidInstance.stop === 'function') {
+        fluidInstance.stop();
       }
     };
   }, []);
 
   return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      zIndex: -1, // Sits behind the text, but the canvas catches mouse moves
-      overflow: 'hidden',
-    }}>
-      <canvas 
-        ref={canvasRef} 
-        style={{ 
-          width: '100vw', 
-          height: '100vh', 
-          display: 'block'
-        }} 
-      />
-    </div>
+    <div
+      ref={containerRef}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: -1,
+        overflow: 'hidden',
+        width: '100vw',
+        height: '100vh',
+      }}
+    />
   );
 }
+
