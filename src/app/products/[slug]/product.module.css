@@ -4,6 +4,7 @@
   gap: 6rem;
   padding-top: 2rem;
   padding-bottom: 8rem;
+  overflow: hidden;
 }
 
 .hero {
