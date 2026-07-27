@@ -9,7 +9,7 @@ export const aetherConfig: ProductConfig = {
   },
   features: [
     {
-      title: 'Lightning Fast',
+      title: 'Dark and Light Mode',
       description: 'Built on a heavily optimized Chromium core, Aether launches instantly and renders complex web apps without breaking a sweat.',
       icon: 'Zap'
     },
