@@ -3,8 +3,8 @@ import { ProductConfig } from '@/types/product-config';
 export const aetherConfig: ProductConfig = {
   slug: 'aether',
   overview: {
-    title: 'The Web, Refined.',
-    description: 'Aether is a next-generation Chromium browser that combines AI, privacy, speed, productivity, and modern design into one seamless browsing experience. We stripped away the clutter and built a browser that respects your focus and your time.',
+    title: 'Clean, AI, Refined, Privacy.',
+    description: 'A next-generation browser built on the principles of speed, privacy, and AI.',
     targetAudience: 'Built for modern professionals, developers, and power users who demand more from their daily workflow.'
   },
   features: [
@@ -14,27 +14,27 @@ export const aetherConfig: ProductConfig = {
       icon: 'Zap'
     },
     {
-      title: 'Bank-Grade Privacy',
+      title: 'Privacy First',
       description: 'Advanced tracker blocking and fingerprinting protection enabled by default. Your data never leaves your device.',
       icon: 'Shield'
     },
     {
-      title: 'Distraction-Free',
+      title: 'Cleanest Browser',
       description: 'A gorgeous, minimalist UI that fades into the background so you can focus on the content that matters.',
       icon: 'Eye'
     },
     {
-      title: 'Native AI Integration',
+      title: 'Aether AI (Powered by Gemini API Key)',
       description: 'Highlight text to summarize, translate, or explain. AI is built directly into the browser engine, not as a clunky extension.',
       icon: 'Sparkles'
     },
     {
-      title: 'Advanced Workspaces',
+      title: 'Pretty Advanced',
       description: 'Organize your tabs into distinct workspaces for work, personal, and research. Switch contexts instantly.',
       icon: 'Layout'
     },
     {
-      title: 'Global Sync',
+      title: 'Ecosystem Focused',
       description: 'Seamlessly sync your bookmarks, history, and passwords across all your devices with end-to-end encryption.',
       icon: 'Globe'
     }
@@ -58,15 +58,15 @@ export const aetherConfig: ProductConfig = {
   ],
   highlights: [
     {
-      title: 'Browse at the Speed of Thought',
+      title: 'Cleanest and Refined Browser Ever',
       description: 'We rebuilt the rendering pipeline to prioritize active tabs and aggressively suspend inactive ones. The result is a browser that uses 40% less RAM than traditional Chromium browsers while feeling twice as fast. Whether you have 5 tabs or 500, Aether stays responsive.',
       image: '/images/products/aether/feature-1.png',
       ctaText: 'Read the Performance Benchmark',
       ctaLink: '#'
     },
     {
-      title: 'Your Personal AI Assistant',
-      description: 'No more switching tabs to ask ChatGPT a question. Aether integrates a powerful, privacy-preserving AI directly into the browser. Highlight any text to get instant summaries, translations, or code explanations right on the page you are reading.',
+      title: 'Aether AI',
+      description: 'Aether AI, which is powered by Google Gemini API Key, Users don\'t to ChatGPT anything now, Aether AI is fully integrated with the Aether Browser and is Lightning Fast!',
       image: '/images/products/aether/feature-2.png'
     }
   ],
@@ -79,7 +79,7 @@ export const aetherConfig: ProductConfig = {
     'Sync': 'End-to-end encrypted AntVerse Sync',
     'License': 'Paid Individual or Subscription',
     'Developer': 'AntVerse',
-    'Current Version': '1.2.0',
+    'Current Version': 'Under Development',
     'Release Channel': 'Stable'
   },
   requirements: {

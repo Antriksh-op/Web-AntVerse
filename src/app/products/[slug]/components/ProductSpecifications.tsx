@@ -7,32 +7,34 @@ export default function ProductSpecifications({ specs }: { specs?: ProductSpecif
   if (!specs || Object.keys(specs).length === 0) return null;
 
   return (
-    <Section style={{ padding: '6rem 0', maxWidth: '1000px', margin: '0 auto' }}>
+    <Section style={{ padding: '6rem 0', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ padding: '0 2rem' }}>
         <h2 style={{ fontSize: '2rem', marginBottom: '3rem', textAlign: 'center' }}>Specifications</h2>
         
         <div style={{ 
-          background: 'rgba(255,255,255,0.02)',
+          background: 'var(--glass-border)',
           border: '1px solid var(--glass-border)',
           borderRadius: '16px',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '1px'
         }}>
           {Object.entries(specs).map(([key, value], i) => (
             <div 
               key={key} 
               style={{ 
                 display: 'flex', 
-                padding: '1.5rem 2rem',
-                borderBottom: i < Object.keys(specs).length - 1 ? '1px solid var(--glass-border)' : 'none',
-                background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)',
-                flexWrap: 'wrap',
-                gap: '1rem'
+                flexDirection: 'column',
+                padding: '2rem',
+                background: 'var(--bg-primary)',
+                gap: '0.5rem'
               }}
             >
-              <div style={{ flex: '1 1 200px', fontWeight: 600, color: 'var(--text-secondary)' }}>
+              <div style={{ fontWeight: 600, color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 {key}
               </div>
-              <div style={{ flex: '2 1 300px', color: 'var(--text-primary)' }}>
+              <div style={{ color: 'var(--text-primary)', fontSize: '1.1rem', fontWeight: 500 }}>
                 {value}
               </div>
             </div>
