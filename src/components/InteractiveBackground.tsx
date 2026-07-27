@@ -6,22 +6,20 @@ export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // Only run on client
     if (typeof window === 'undefined' || !canvasRef.current) return;
 
     let fluidInstance: any;
 
-    // Dynamically import webgl-fluid to avoid SSR issues
-    import('webgl-fluid').then((module) => {
-      const fluid = module.default;
+    import('webgl-fluid-enhanced').then((module) => {
+      const WebGLFluid = module.default;
       
       if (canvasRef.current) {
-        fluidInstance = fluid(canvasRef.current, {
-          IMMEDIATE: true, // Trigger immediately on mouse move
-          TRIGGER: 'hover', // Can be 'hover' or 'click'
+        // webgl-fluid-enhanced typically uses a constructor or default function
+        fluidInstance = new WebGLFluid(canvasRef.current, {
+          IMMEDIATE: true,
+          TRIGGER: 'hover',
           SIM_RESOLUTION: 128,
           DYE_RESOLUTION: 1024,
-          CAPTURE_RESOLUTION: 512,
           DENSITY_DISSIPATION: 1,
           VELOCITY_DISSIPATION: 0.2,
           PRESSURE: 0.8,
@@ -33,8 +31,8 @@ export default function InteractiveBackground() {
           COLORFUL: true,
           COLOR_UPDATE_SPEED: 10,
           PAUSED: false,
-          BACK_COLOR: { r: 10, g: 10, b: 10 }, // Very dark grey, almost black, matches AntVerse theme
-          TRANSPARENT: false,
+          BACK_COLOR: { r: 10, g: 10, b: 10 },
+          TRANSPARENT: false, // Ensure it draws its own background
           BLOOM: true,
           BLOOM_ITERATIONS: 8,
           BLOOM_RESOLUTION: 256,
@@ -46,10 +44,9 @@ export default function InteractiveBackground() {
           SUNRAYS_WEIGHT: 1.0,
         });
       }
-    });
+    }).catch(err => console.error("Fluid sim failed to load:", err));
 
     return () => {
-      // Clean up the canvas if the component unmounts
       if (fluidInstance && typeof fluidInstance.destroy === 'function') {
         fluidInstance.destroy();
       }
@@ -60,7 +57,7 @@ export default function InteractiveBackground() {
     <div style={{
       position: 'fixed',
       inset: 0,
-      zIndex: -1, // Behind everything
+      zIndex: -1, // Sits behind the text, but the canvas catches mouse moves
       overflow: 'hidden',
     }}>
       <canvas 
