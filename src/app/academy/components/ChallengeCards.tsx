@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import { Target, Award } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
+import Link from 'next/link';
 
 export default function ChallengeCards({ challenges }: { challenges: any[] }) {
   if (!challenges || challenges.length === 0) return null;
@@ -22,7 +23,9 @@ export default function ChallengeCards({ challenges }: { challenges: any[] }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1rem' }}>
               <Award size={16} /> Reward: {c.reward}
             </div>
-            <MagneticButton variant="primary">{c.ctaText}</MagneticButton>
+            <Link href={c.link} style={{ textDecoration: 'none', width: '100%' }}>
+              <MagneticButton variant="primary" style={{ width: '100%' }}>{c.ctaText}</MagneticButton>
+            </Link>
           </GlassCard>
         ))}
       </div>

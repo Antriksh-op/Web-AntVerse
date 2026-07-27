@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import { Clock, BarChart, User } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
+import Link from 'next/link';
 
 export default function CourseGrid({ courses }: { courses: any[] }) {
   if (!courses || courses.length === 0) return null;
@@ -25,7 +26,9 @@ export default function CourseGrid({ courses }: { courses: any[] }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><BarChart size={16} /> {c.difficulty}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Clock size={16} /> {c.duration}</div>
               </div>
-              <MagneticButton variant="glass" style={{ marginTop: 'auto', width: '100%' }}>{c.ctaText}</MagneticButton>
+              <Link href={c.link} style={{ marginTop: 'auto', width: '100%', textDecoration: 'none' }}>
+                <MagneticButton variant="glass" style={{ width: '100%' }}>{c.ctaText}</MagneticButton>
+              </Link>
             </div>
           </GlassCard>
         ))}

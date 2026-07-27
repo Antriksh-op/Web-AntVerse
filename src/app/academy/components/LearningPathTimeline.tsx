@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import { Route } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
+import Link from 'next/link';
 
 export default function LearningPathTimeline({ paths }: { paths: any[] }) {
   if (!paths || paths.length === 0) return null;
@@ -26,7 +27,9 @@ export default function LearningPathTimeline({ paths }: { paths: any[] }) {
                   <span style={{ background: 'rgba(255,255,255,0.05)', padding: '0.4rem 0.8rem', borderRadius: '8px' }}>{p.modules} Modules</span>
                 </div>
               </div>
-              <MagneticButton variant="glass" style={{ padding: '1rem 2rem' }}>{p.ctaText}</MagneticButton>
+              <Link href={p.link} style={{ textDecoration: 'none' }}>
+                <MagneticButton variant="glass" style={{ padding: '1rem 2rem' }}>{p.ctaText}</MagneticButton>
+              </Link>
             </div>
           </GlassCard>
         ))}

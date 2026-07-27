@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import { ShieldCheck, Check } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
+import Link from 'next/link';
 
 export default function CertificationCards({ certifications }: { certifications: any[] }) {
   if (!certifications || certifications.length === 0) return null;
@@ -32,7 +33,9 @@ export default function CertificationCards({ certifications }: { certifications:
                 </div>
               ))}
             </div>
-            <MagneticButton variant="glass">{c.ctaText}</MagneticButton>
+            <Link href={c.link} style={{ textDecoration: 'none' }}>
+              <MagneticButton variant="glass" style={{ width: '100%' }}>{c.ctaText}</MagneticButton>
+            </Link>
           </GlassCard>
         ))}
       </div>

@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
 import MagneticButton from '@/components/MagneticButton';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function PlatformGrid({ platforms }: { platforms: any[] }) {
   if (!platforms || platforms.length === 0) return null;
@@ -23,7 +24,9 @@ export default function PlatformGrid({ platforms }: { platforms: any[] }) {
               <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>{p.name}</h3>
               <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>{p.description}</p>
             </div>
-            <MagneticButton variant="primary" style={{ marginTop: 'auto', width: '100%' }}>{p.ctaText}</MagneticButton>
+            <Link href={p.link} style={{ marginTop: 'auto', width: '100%', textDecoration: 'none' }}>
+              <MagneticButton variant="primary" style={{ width: '100%' }}>{p.ctaText}</MagneticButton>
+            </Link>
           </GlassCard>
         ))}
       </div>
