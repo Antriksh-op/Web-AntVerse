@@ -4,10 +4,14 @@ import GlassCard from '@/components/GlassCard';
 import styles from './page.module.css';
 import HeroSection from '@/components/HeroSection';
 import CtaSection from '@/components/CtaSection';
+import InteractiveBackground from '@/components/InteractiveBackground';
 
 export default function Home() {
   return (
     <div className={styles.homeContainer}>
+      {/* Dynamic Background */}
+      <InteractiveBackground />
+
       {/* Hero Section */}
       <HeroSection />
 
