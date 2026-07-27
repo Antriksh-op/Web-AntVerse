@@ -58,13 +58,13 @@ export const aetherConfig: ProductConfig = {
   ],
   highlights: [
     {
-      title: 'Cleanest and Refined Browser Ever',
-      description: 'We rebuilt the rendering pipeline to prioritize active tabs and aggressively suspend inactive ones. The result is a browser that uses 40% less RAM than traditional Chromium browsers while feeling twice as fast. Whether you have 5 tabs or 500, Aether stays responsive.',
+      title: 'Customizable Bookmarks',
+      description: 'Organize your digital life with unprecedented flexibility. Aether\'s advanced bookmarking system lets you tag, categorize, and visually arrange your favorite sites. Never lose track of an important resource again with intelligent search and customizable folders.',
       image: '/images/products/aether/feature-1.png'
     },
     {
       title: 'Aether AI',
-      description: 'Aether AI, which is powered by Google Gemini API Key, Users don\'t to ChatGPT anything now, Aether AI is fully integrated with the Aether Browser and is Lightning Fast!',
+      description: 'Powered by the Google Gemini API, Aether AI is seamlessly integrated directly into your browsing experience. Say goodbye to constantly switching tabs to ask ChatGPT questions—get lightning-fast summaries, translations, and deep explanations right where you need them.',
       image: '/images/products/aether/feature-2.png'
     }
   ],
