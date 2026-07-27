@@ -58,7 +58,7 @@ export default function PlatformGrid({ platforms }: { platforms: any[] }) {
 
             {p.logo && (
               <div style={{ position: 'relative', zIndex: 1, width: '180px', height: '180px', borderRadius: '50%', overflow: 'hidden', background: 'rgba(0,0,0,0.4)', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(255,255,255,0.1)', boxShadow: '0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,242,254,0.1)' }}>
-                <Image src={p.logo} alt={`${p.name} logo`} fill style={{ objectFit: 'contain', padding: '1rem' }} />
+                <Image src={p.logo} alt={`${p.name} logo`} fill style={{ objectFit: 'contain', padding: '0.2rem' }} />
               </div>
             )}
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flex: 1, width: '100%' }}>
