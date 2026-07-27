@@ -5,32 +5,31 @@ import { useFluidSimulation } from 'react-webgl-fluid';
 
 export default function InteractiveBackground() {
   const { canvasRef } = useFluidSimulation({
-    simResolution: 128,
-    dyeResolution: 1024,
-    captureResolution: 512,
-    densityDissipation: 1,
-    velocityDissipation: 0.2,
-    pressure: 0.8,
-    pressureIterations: 20,
-    curl: 30,
-    splatRadius: 0.25,
-    splatForce: 6000,
-    shading: true,
-    colorful: true,
-    colorUpdateSpeed: 10,
-    colorPalette: ['#00f0ff', '#b534fa', '#8a2be2', '#00e5ff'],
-    hover: true,
-    backgroundColor: '#000000',
-    transparent: true, // Make it transparent so we can see if it's the black background hiding things
-    bloom: true,
-    bloomIterations: 8,
-    bloomResolution: 256,
-    bloomIntensity: 0.8,
-    bloomThreshold: 0.6,
-    bloomSoftKnee: 0.7,
-    sunrays: true,
-    sunraysResolution: 196,
-    sunraysWeight: 1.0,
+    SIM_RESOLUTION: 128,
+    DYE_RESOLUTION: 1024,
+    CAPTURE_RESOLUTION: 512,
+    DENSITY_DISSIPATION: 1,
+    VELOCITY_DISSIPATION: 0.2,
+    PRESSURE: 0.8,
+    PRESSURE_ITERATIONS: 20,
+    CURL: 30,
+    SPLAT_RADIUS: 0.25,
+    SPLAT_FORCE: 6000,
+    SHADING: true,
+    COLORFUL: true,
+    COLOR_UPDATE_SPEED: 10,
+    PAUSED: false,
+    BACK_COLOR: { r: 0, g: 0, b: 0 },
+    TRANSPARENT: true,
+    BLOOM: true,
+    BLOOM_ITERATIONS: 8,
+    BLOOM_RESOLUTION: 256,
+    BLOOM_INTENSITY: 0.8,
+    BLOOM_THRESHOLD: 0.6,
+    BLOOM_SOFT_KNEE: 0.7,
+    SUNRAYS: true,
+    SUNRAYS_RESOLUTION: 196,
+    SUNRAYS_WEIGHT: 1.0,
   });
 
   return (
@@ -38,9 +37,9 @@ export default function InteractiveBackground() {
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 0, // 0 so it sits on top of the root background, but behind hero (which is 10)
+        zIndex: 0, 
         overflow: 'hidden',
-        pointerEvents: 'none', // Allow clicks to pass through to the page
+        pointerEvents: 'none', 
       }}
     >
       <canvas
@@ -49,7 +48,7 @@ export default function InteractiveBackground() {
           width: '100vw',
           height: '100vh',
           display: 'block',
-          pointerEvents: 'auto', // The canvas itself needs pointer events to detect hover
+          pointerEvents: 'auto', 
         }}
       />
     </div>
