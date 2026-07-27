@@ -40,7 +40,7 @@ export default function CinematicHero() {
   return (
     <section ref={containerRef} style={{ height: '150vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
       {/* Stone Cave Environment Representation */}
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.9))', zIndex: 1 }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 1 }} />
       
       <div ref={logoRef} style={{ zIndex: 2, position: 'relative', width: '300px', height: '300px', filter: 'drop-shadow(0 0 30px rgba(79, 172, 254, 0.4))' }}>
         <Image src="/images/logos/dinox.png" alt="DinoX" fill style={{ objectFit: 'contain' }} />

@@ -7,11 +7,12 @@ import * as THREE from 'three';
 function AmbientParticles() {
   const ref = useRef<any>(null);
   const [positions] = React.useState(() => {
-    const arr = new Float32Array(5000 * 3);
-    for (let i = 0; i < 5000; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 20;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 20;
+    const count = 10000;
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * 100;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 100;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 100;
     }
     return arr;
   });
@@ -32,7 +33,7 @@ function AmbientParticles() {
 
 export default function WorldCanvas() {
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -1, background: 'radial-gradient(circle at center, #0a0a0a 0%, #000000 100%)' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: -1, background: 'radial-gradient(circle at center, #0a0a0a 0%, #000000 100%)' }}>
       <Canvas camera={{ position: [0, 0, 5] }}>
         <fog attach="fog" args={['#000', 2, 10]} />
         <ambientLight intensity={0.5} />
