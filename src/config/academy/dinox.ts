@@ -13,20 +13,10 @@ export const dinoxConfig: DinoXConfig = {
       name: 'Python Universe',
       description: 'Master logic, data structures, and automation with the most versatile language.',
       logo: '/images/academy/universes/python.png',
-      difficulty: 'Beginner Friendly',
-      missionCount: 45,
+      difficulty: 'Beginner to Advanced',
+      missionCount: '400 Missions in 4 Worlds',
+      color: 'rgba(255, 50, 50, 0.2)',
       estimatedHours: 20,
-      status: 'Live',
-      ctaText: 'Enter Universe',
-      link: '#'
-    },
-    {
-      name: 'JavaScript Universe',
-      description: 'Bring the web to life with interactivity, DOM manipulation, and dynamic events.',
-      logo: '/images/academy/universes/js.png',
-      difficulty: 'Intermediate',
-      missionCount: 60,
-      estimatedHours: 25,
       status: 'Live',
       ctaText: 'Enter Universe',
       link: '#'
@@ -35,9 +25,22 @@ export const dinoxConfig: DinoXConfig = {
       name: 'HTML & CSS Universe',
       description: 'The foundation of the web. Build beautiful, responsive layouts from scratch.',
       logo: '/images/academy/universes/html.png',
-      difficulty: 'Beginner',
-      missionCount: 30,
+      difficulty: 'Beginner Friendly',
+      missionCount: '100 Missions in 2 Worlds',
+      color: 'rgba(255, 200, 50, 0.2)',
       estimatedHours: 15,
+      status: 'Live',
+      ctaText: 'Enter Universe',
+      link: '#'
+    },
+    {
+      name: 'JavaScript Galaxy',
+      description: 'Bring the web to life with interactivity, DOM manipulation, and dynamic events.',
+      logo: '/images/academy/universes/js.png',
+      difficulty: 'Beginner to Advanced',
+      missionCount: '200 Missions in 4 Worlds',
+      color: 'rgba(50, 255, 50, 0.2)',
+      estimatedHours: 25,
       status: 'Live',
       ctaText: 'Enter Universe',
       link: '#'
@@ -83,14 +86,14 @@ export const dinoxConfig: DinoXConfig = {
     { step: 5, title: 'Master the Universe', description: 'Unlock the final boss challenge.' }
   ],
   miniGames: [
-    { title: 'Syntax Speed', description: 'Type the correct syntax before the timer runs out.', icon: 'Keyboard' },
-    { title: 'Logic Puzzle', description: 'Arrange the code blocks to solve the algorithm.', icon: 'Puzzle' },
-    { title: 'Pattern Recognition', description: 'Find the bug hidden in the code snippet.', icon: 'Search' }
+    { title: 'The Dino Flappy Game', description: 'Guide your flying Dino through pillars of code by typing the correct syntax to stay airborne.', icon: 'Keyboard' },
+    { title: 'Match the Cards', description: 'Flip the stone tablets to match prehistoric symbols with their corresponding code logic pairs.', icon: 'Puzzle' },
+    { title: 'The Dino Runner', description: 'Run through the desert dodging obstacles in a reimagined Dino runner. Answer coding quizzes to sprint faster!', icon: 'Zap' }
   ],
   community: {
     title: 'Learn with Friends',
-    description: 'Add friends, compare progress, and climb the global leaderboards.',
-    features: ['Global Leaderboards', 'Friend Profiles', 'Co-op Missions', 'Achievement Showcases']
+    description: 'Create coding guilds, tackle massive co-op projects, and compete on global leaderboards. Because surviving the prehistoric code wilderness is better together.',
+    features: ['Guild Wars', 'Co-op Boss Missions', 'Global Leaderboards', 'Live Code Duels']
   },
   sandbox: {
     title: 'Sandbox Mode',
@@ -103,9 +106,9 @@ export const dinoxConfig: DinoXConfig = {
     { title: 'Speed Demon', description: 'Complete a typing mini-game in under 30 seconds.', icon: 'Zap' }
   ],
   missions: [
-    { title: 'Hello World', description: 'Print your first message to the console.', reward: '50 XP' },
-    { title: 'The Calculator', description: 'Build a working calculator using basic operators.', reward: '150 XP' },
-    { title: 'DOM Manipulator', description: 'Change the background color with a button click.', reward: '200 XP' }
+    { title: 'The First Roar', description: 'Wake your Dino companion and begin your very first expedition into the Python Universe.', reward: '' },
+    { title: 'Build Your First Camp', description: 'Design your own prehistoric campsite while discovering the foundations of HTML & CSS.', reward: '' },
+    { title: 'Activate the Space Beacon', description: 'Power an ancient beacon and unlock your first journey through the JavaScript Galaxy.', reward: '' }
   ],
   futureRoadmap: [
     { title: 'AI Mentor', description: 'Get instant, personalized help from an AI assistant when you are stuck.', icon: 'Bot' },

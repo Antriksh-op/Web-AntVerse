@@ -38,8 +38,8 @@ export default function WorldBiomes({ universes }: { universes: any[] }) {
             <h2 style={{ fontSize: '4rem', marginBottom: '1rem', background: 'linear-gradient(to bottom, #fff, #888)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{u.name}</h2>
             <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '2rem', lineHeight: '1.8' }}>{u.description}</p>
             <div style={{ display: 'flex', gap: '1rem', marginBottom: '3rem' }}>
-              <span style={{ padding: '0.5rem 1rem', background: 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem' }}>{u.difficulty}</span>
-              <span style={{ padding: '0.5rem 1rem', background: 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem' }}>{u.missionCount} Missions</span>
+              <span style={{ padding: '0.5rem 1rem', background: u.color || 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem', color: u.color ? '#fff' : 'inherit' }}>{u.difficulty}</span>
+              <span style={{ padding: '0.5rem 1rem', background: u.color || 'rgba(255,255,255,0.1)', borderRadius: '20px', fontSize: '0.9rem', color: u.color ? '#fff' : 'inherit' }}>{u.missionCount}</span>
             </div>
             <MagneticButton variant="primary" style={{ padding: '1rem 3rem', fontSize: '1.2rem' }}>{u.ctaText}</MagneticButton>
           </GlassCard>

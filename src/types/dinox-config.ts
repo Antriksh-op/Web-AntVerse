@@ -11,7 +11,8 @@ export interface DinoXConfig {
     description: string;
     logo: string;
     difficulty: string;
-    missionCount: number;
+    missionCount: string;
+    color?: string;
     estimatedHours: number;
     status: string;
     ctaText: string;
