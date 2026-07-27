@@ -43,7 +43,7 @@ export default function CinematicHero() {
       <div style={{ position: 'absolute', inset: 0, zIndex: 1 }} />
       
       <div ref={logoRef} style={{ zIndex: 2, position: 'relative', width: '300px', height: '300px', filter: 'drop-shadow(0 0 30px rgba(79, 172, 254, 0.4))' }}>
-        <Image src="/images/logos/dinox.png" alt="DinoX" fill style={{ objectFit: 'contain' }} />
+        <Image src="/images/logos/dinox.png" alt="DinoX" fill style={{ objectFit: 'contain', pointerEvents: 'none' }} />
       </div>
 
       <div ref={textRef} style={{ zIndex: 2, marginTop: '2rem', textAlign: 'center' }}>
