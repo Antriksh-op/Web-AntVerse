@@ -8,15 +8,16 @@ interface GlassCardProps {
   children: React.ReactNode;
   className?: string;
   hoverEffect?: boolean;
+  style?: React.CSSProperties;
 }
 
-export default function GlassCard({ children, className, hoverEffect = true }: GlassCardProps) {
+export default function GlassCard({ children, className, hoverEffect = true, style }: GlassCardProps) {
   return (
     <motion.div
       className={clsx('glass-panel', className)}
       whileHover={hoverEffect ? { y: -5, scale: 1.01 } : {}}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      style={{ overflow: 'hidden' }}
+      style={{ overflow: 'hidden', ...style }}
     >
       <div style={{ position: 'relative', zIndex: 1, padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
         {children}
