@@ -8,10 +8,23 @@ export default function InteractiveBackground() {
   useEffect(() => {
     if (typeof window === 'undefined' || !containerRef.current) return;
 
+    // Inject global CSS to force canvas inside container to be full-screen
+    const styleTag = document.createElement('style');
+    styleTag.id = 'fluid-bg-style';
+    styleTag.textContent = `
+      #fluid-bg canvas {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        display: block !important;
+      }
+    `;
+    document.head.appendChild(styleTag);
+
     let fluidInstance: any;
 
-    // webgl-fluid-enhanced takes an HTMLElement container (not a canvas)
-    // and uses camelCase config properties
     import('webgl-fluid-enhanced').then((module) => {
       const WebGLFluidEnhanced = module.default;
 
@@ -55,21 +68,23 @@ export default function InteractiveBackground() {
       if (fluidInstance && typeof fluidInstance.stop === 'function') {
         fluidInstance.stop();
       }
+      const tag = document.getElementById('fluid-bg-style');
+      if (tag) tag.remove();
     };
   }, []);
 
   return (
     <div
+      id="fluid-bg"
       ref={containerRef}
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: -1,
-        overflow: 'hidden',
         width: '100vw',
         height: '100vh',
+        overflow: 'hidden',
       }}
     />
   );
 }
-
