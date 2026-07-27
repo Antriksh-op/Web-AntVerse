@@ -15,8 +15,8 @@ export default function PlatformGrid({ platforms }: { platforms: any[] }) {
         {platforms.map((p, i) => (
           <GlassCard key={i} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'center', textAlign: 'center' }}>
             {p.logo && (
-              <div style={{ position: 'relative', width: '80px', height: '80px', borderRadius: '20px', overflow: 'hidden', background: 'rgba(255,255,255,0.05)' }}>
-                {/* Fallback color if image not found */}
+              <div style={{ position: 'relative', width: '120px', height: '120px', borderRadius: '20px', overflow: 'hidden', background: 'rgba(255,255,255,0.02)', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Image src={p.logo} alt={`${p.name} logo`} fill style={{ objectFit: 'contain' }} />
               </div>
             )}
             <div>
