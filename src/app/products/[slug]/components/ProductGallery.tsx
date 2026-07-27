@@ -61,7 +61,7 @@ function ComparisonSlider({ before, after, aspectRatio }: { before: string; afte
     >
       {/* Before image (full) */}
       <div style={{ position: 'absolute', inset: 0 }}>
-        <Image src={before} alt="Before" fill style={{ objectFit: 'cover' }} priority />
+        <Image src={before} alt="Before" fill style={{ objectFit: 'contain' }} priority />
       </div>
 
       {/* After image (clipped) */}
@@ -73,7 +73,7 @@ function ComparisonSlider({ before, after, aspectRatio }: { before: string; afte
           transition: isDragging ? 'none' : 'clip-path 0.05s',
         }}
       >
-        <Image src={after} alt="After" fill style={{ objectFit: 'cover' }} priority />
+        <Image src={after} alt="After" fill style={{ objectFit: 'contain' }} priority />
       </div>
 
       {/* Divider line */}
@@ -179,7 +179,7 @@ export default function ProductGallery({ images }: { images: ProductGalleryImage
                 boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
                 background: 'rgba(255,255,255,0.02)',
               }}>
-                <Image src={img.image} alt={img.title} fill style={{ objectFit: 'cover' }} />
+                <Image src={img.image} alt={img.title} fill style={{ objectFit: 'contain' }} />
               </div>
             )}
             <div>
