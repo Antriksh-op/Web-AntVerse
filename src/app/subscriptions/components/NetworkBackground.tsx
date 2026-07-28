@@ -188,7 +188,7 @@ export default function NetworkBackground() {
         top: 0, left: 0, right: 0, bottom: 0, 
         zIndex: 0, 
         pointerEvents: 'auto',
-        background: 'radial-gradient(circle at 50% 50%, rgba(10,10,15,1) 0%, rgba(2,2,3,1) 100%)',
+        background: 'transparent',
         overflow: 'hidden'
       }}
       onMouseMove={handleMouseMove}
