@@ -72,6 +72,7 @@ export default function NetworkBackground() {
   const progressRef = useRef(0);
   const mouseRef = useRef({ x: -1000, y: -1000 });
   const hoverColorRef = useRef<string | null>(null);
+  const overdriveRef = useRef<boolean>(false);
   
   useEffect(() => {
     return scrollYProgress.onChange((latest) => {
@@ -83,6 +84,7 @@ export default function NetworkBackground() {
     const handleTierHover = (e: Event) => {
       const customEvent = e as CustomEvent;
       hoverColorRef.current = customEvent.detail?.color || null;
+      overdriveRef.current = customEvent.detail?.overdrive || false;
     };
     window.addEventListener('tierHover', handleTierHover);
     return () => window.removeEventListener('tierHover', handleTierHover);
@@ -136,6 +138,12 @@ export default function NetworkBackground() {
         connectionProbability = Math.min(1, connectionProbability * 1.5);
       }
 
+      // Overdrive mode (Final CTA)
+      if (overdriveRef.current) {
+        maxDist *= 1.8;
+        connectionProbability = 1.0;
+      }
+
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
@@ -167,7 +175,10 @@ export default function NetworkBackground() {
                   ctx.lineTo(nodes[j].x, nodes[j].y);
                 }
 
-                if (hoverColorRef.current) {
+                if (overdriveRef.current) {
+                  ctx.strokeStyle = `rgba(217, 70, 239, ${Math.min(alpha * 2, 1)})`;
+                  ctx.lineWidth = 1.5;
+                } else if (hoverColorRef.current) {
                   ctx.strokeStyle = hoverColorRef.current.replace('1)', `${Math.min(alpha * 1.5, 1)})`);
                   ctx.lineWidth = 1.2;
                 } else {

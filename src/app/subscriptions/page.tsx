@@ -15,6 +15,13 @@ import TwoWaysToJoin from './components/TwoWaysToJoin';
 import WhyAntVerse from './components/WhyAntVerse';
 import PricingTransition from './components/PricingTransition';
 
+// Phase 3 Components
+import MembershipComparison from './components/MembershipComparison';
+import GrowingEcosystem from './components/GrowingEcosystem';
+import SubscriptionFAQ from './components/SubscriptionFAQ';
+import CommunityPreview from './components/CommunityPreview';
+import FinalCTA from './components/FinalCTA';
+
 const plans = [
   {
     name: 'Free',
@@ -156,6 +163,13 @@ export default function SubscriptionsPage() {
           ))}
         </div>
       </Section>
+
+      {/* Phase 3 Components */}
+      <MembershipComparison />
+      <GrowingEcosystem />
+      <SubscriptionFAQ />
+      <CommunityPreview />
+      <FinalCTA />
     </div>
   );
 }
