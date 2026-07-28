@@ -71,13 +71,14 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
     }
   };
 
-  // Mock price based on tier, usually this would come from the database
+  // Fallback if price is not in DB (Optional, based on how you handle this)
   const getProductPrice = () => {
+    if (product.tier === 'Free') return 0;
     if (product.tier === 'Standard') return 490;
     if (product.tier === 'Plus') return 990;
     if (product.tier === 'Pro') return 1990;
-    if (product.tier === 'Deluxe') return 4990;
-    return 1990; // fallback
+    if (product.tier === 'Deluxe' || product.tier === 'Apex') return 4990;
+    return 490;
   };
 
   return (

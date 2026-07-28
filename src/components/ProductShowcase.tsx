@@ -25,10 +25,12 @@ export default function ProductShowcase({ products }: { products: any[] }) {
         const Icon = IconMap[product.icon_name] || Component;
         const tierClass = product.tier === 'Apex' ? styles.tierApexText 
                        : product.tier === 'Pro' ? styles.tierProText 
+                       : product.tier === 'Free' ? styles.tierFreeText
                        : styles.tierStandardText;
         
         const auraClass = product.tier === 'Apex' ? styles.auraApex 
                         : product.tier === 'Pro' ? styles.auraPro 
+                        : product.tier === 'Free' ? styles.auraFree
                         : styles.auraStandard;
 
         return (
