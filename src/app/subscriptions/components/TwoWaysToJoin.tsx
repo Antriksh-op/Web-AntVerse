@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import GlassCard from '@/components/GlassCard';
 import { Check } from 'lucide-react';
+import Link from 'next/link';
 
 export default function TwoWaysToJoin() {
   return (
@@ -64,12 +65,29 @@ export default function TwoWaysToJoin() {
               padding: '1.5rem', 
               background: 'rgba(255, 255, 255, 0.03)', 
               borderRadius: '12px',
-              border: '1px solid rgba(255,255,255,0.05)'
+              border: '1px solid rgba(255,255,255,0.05)',
+              marginBottom: '2rem'
             }}>
               <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }}>
                 "Buy only Aether.<br />Own it forever."
               </p>
             </div>
+
+            <Link href="/products" style={{
+              display: 'block',
+              width: '100%',
+              padding: '1rem',
+              textAlign: 'center',
+              background: 'rgba(255, 255, 255, 0.05)',
+              color: '#fff',
+              textDecoration: 'none',
+              borderRadius: '8px',
+              fontWeight: 500,
+              border: '1px solid rgba(255,255,255,0.1)',
+              transition: 'all 0.2s ease'
+            }} className="hover:bg-white/10">
+              View Products
+            </Link>
           </GlassCard>
         </motion.div>
 
@@ -139,12 +157,29 @@ export default function TwoWaysToJoin() {
               padding: '1.5rem', 
               background: 'rgba(79, 172, 254, 0.05)', 
               borderRadius: '12px',
-              border: '1px solid rgba(79, 172, 254, 0.1)'
+              border: '1px solid rgba(79, 172, 254, 0.1)',
+              marginBottom: '2rem'
             }}>
               <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }}>
                 "Access Aether. Veil. DinoX. And every future innovation included with your subscription."
               </p>
             </div>
+
+            <a href="#pricing-plans" style={{
+              display: 'block',
+              width: '100%',
+              padding: '1rem',
+              textAlign: 'center',
+              background: 'rgba(79, 172, 254, 0.1)',
+              color: 'var(--accent-blue)',
+              textDecoration: 'none',
+              borderRadius: '8px',
+              fontWeight: 500,
+              border: '1px solid rgba(79, 172, 254, 0.2)',
+              transition: 'all 0.2s ease'
+            }} className="hover:bg-[rgba(79,172,254,0.2)]">
+              View All Plans
+            </a>
           </GlassCard>
         </motion.div>
       </div>

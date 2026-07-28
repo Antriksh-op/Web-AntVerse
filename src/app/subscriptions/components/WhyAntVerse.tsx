@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, Rocket, Monitor, Zap } from 'lucide-react';
+import { Layers, Rocket, Monitor, Zap, Shield, Headset } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 
 const features = [
@@ -25,6 +25,16 @@ const features = [
     icon: <Zap size={24} />,
     title: 'Early Access',
     desc: 'Experience upcoming products and features before general release.'
+  },
+  {
+    icon: <Shield size={24} />,
+    title: 'Enterprise Security',
+    desc: 'Top-tier privacy and security across all AntVerse applications.'
+  },
+  {
+    icon: <Headset size={24} />,
+    title: 'Priority Support',
+    desc: 'Get fast, dedicated assistance whenever you need it.'
   }
 ];
 

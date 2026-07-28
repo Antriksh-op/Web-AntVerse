@@ -20,7 +20,8 @@ const plans = [
     priceNum: 750,
     period: '/mo',
     description: 'Essential tools for getting started.',
-    features: ['Access to Standard products', 'Basic support', 'Community access']
+    features: ['Access to Standard products', 'Basic support', 'Community access'],
+    color: 'rgba(34, 197, 94, 1)' // Green
   },
   {
     name: 'Plus',
@@ -28,7 +29,8 @@ const plans = [
     priceNum: 1590,
     period: '/mo',
     description: 'Advanced capabilities for professionals.',
-    features: ['Access to Standard & Plus products', 'Priority support', 'Early access features', 'Extended limits']
+    features: ['Access to Standard & Plus products', 'Priority support', 'Early access features', 'Extended limits'],
+    color: 'rgba(234, 179, 8, 1)' // Yellow
   },
   {
     name: 'Pro',
@@ -36,7 +38,8 @@ const plans = [
     priceNum: 3290,
     period: '/mo',
     description: 'The ultimate ecosystem for power users.',
-    features: ['Access to all products up to Pro', '24/7 Dedicated support', 'Beta testing group', 'Unlimited cloud sync', 'API access']
+    features: ['Access to all products up to Pro', '24/7 Dedicated support', 'Beta testing group', 'Unlimited cloud sync', 'API access'],
+    color: 'rgba(217, 70, 239, 1)' // Pink/Purple (Fuchsia)
   },
   {
     name: 'Deluxe',
@@ -44,7 +47,8 @@ const plans = [
     priceNum: 8290,
     period: '/mo',
     description: 'Unrestricted access to everything.',
-    features: ['Access to ALL products including Apex', 'White-glove onboarding', 'Custom feature requests', 'Enterprise SLA', 'Dedicated account manager']
+    features: ['Access to ALL products including Apex', 'White-glove onboarding', 'Custom feature requests', 'Enterprise SLA', 'Dedicated account manager'],
+    color: 'rgba(239, 68, 68, 1)' // Red
   }
 ];
 
@@ -65,10 +69,19 @@ export default function SubscriptionsPage() {
       <Section className={styles.pricingSection} id="pricing-plans" style={{ zIndex: 1, position: 'relative' }}>
         <div className={styles.grid}>
           {plans.map((plan) => (
-            <GlassCard key={plan.name} className={styles.pricingCard}>
+            <GlassCard 
+              key={plan.name} 
+              className={styles.pricingCard}
+              style={{
+                borderColor: plan.color.replace('1)', '0.3)'),
+                boxShadow: `0 0 40px -10px ${plan.color.replace('1)', '0.15)')}`
+              }}
+            >
               <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <div className={styles.planHeader}>
-                  <h3 className={styles.planName}>{plan.name}</h3>
+                  <h3 className={styles.planName} style={{ color: plan.color, textShadow: `0 0 20px ${plan.color.replace('1)', '0.4)')}` }}>
+                    {plan.name}
+                  </h3>
                   <div className={styles.priceContainer}>
                     <span className={styles.price}>{plan.price}</span>
                     <span className={styles.period}>{plan.period}</span>
@@ -79,7 +92,7 @@ export default function SubscriptionsPage() {
                 <div className={styles.featuresList}>
                   {plan.features.map((feature, i) => (
                     <div key={i} className={styles.featureItem}>
-                      <Check size={18} className={styles.checkIcon} />
+                      <Check size={18} className={styles.checkIcon} style={{ color: plan.color }} />
                       <span>{feature}</span>
                     </div>
                   ))}
