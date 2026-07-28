@@ -55,10 +55,12 @@ class Node {
     this.baseAlpha += (this.targetAlpha - this.baseAlpha) * 0.05;
   }
 
-  draw(ctx: CanvasRenderingContext2D) {
+  draw(ctx: CanvasRenderingContext2D, overrideColor?: string | null) {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(79, 172, 254, ${this.baseAlpha})`;
+    ctx.fillStyle = overrideColor 
+      ? overrideColor.replace('1)', `${this.baseAlpha})`) 
+      : `rgba(79, 172, 254, ${this.baseAlpha})`;
     ctx.fill();
   }
 }
@@ -69,12 +71,22 @@ export default function NetworkBackground() {
   const { scrollYProgress } = useScroll();
   const progressRef = useRef(0);
   const mouseRef = useRef({ x: -1000, y: -1000 });
+  const hoverColorRef = useRef<string | null>(null);
   
   useEffect(() => {
     return scrollYProgress.onChange((latest) => {
       progressRef.current = latest;
     });
   }, [scrollYProgress]);
+
+  useEffect(() => {
+    const handleTierHover = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      hoverColorRef.current = customEvent.detail?.color || null;
+    };
+    window.addEventListener('tierHover', handleTierHover);
+    return () => window.removeEventListener('tierHover', handleTierHover);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -111,12 +123,18 @@ export default function NetworkBackground() {
 
       // Update and draw nodes
       nodes.forEach(node => node.update(canvas.width, canvas.height, p, mx, my));
-      nodes.forEach(node => node.draw(ctx));
+      nodes.forEach(node => node.draw(ctx, hoverColorRef.current));
 
       // Draw connections
       // Connection threshold increases with scroll progress
-      const maxDist = 120 + (p * 50); 
-      const connectionProbability = 0.1 + (p * 0.9);
+      let maxDist = 120 + (p * 50); 
+      let connectionProbability = 0.1 + (p * 0.9);
+
+      // Boost connections when hovering a tier
+      if (hoverColorRef.current) {
+        maxDist *= 1.3;
+        connectionProbability = Math.min(1, connectionProbability * 1.5);
+      }
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
@@ -149,8 +167,13 @@ export default function NetworkBackground() {
                   ctx.lineTo(nodes[j].x, nodes[j].y);
                 }
 
-                ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
-                ctx.lineWidth = 0.8;
+                if (hoverColorRef.current) {
+                  ctx.strokeStyle = hoverColorRef.current.replace('1)', `${Math.min(alpha * 1.5, 1)})`);
+                  ctx.lineWidth = 1.2;
+                } else {
+                  ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+                  ctx.lineWidth = 0.8;
+                }
                 ctx.stroke();
               }
             }

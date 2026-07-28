@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import UpiCheckoutModal from '@/components/UpiCheckoutModal';
 import { createClient } from '@/utils/supabase/client';
 
-export default function SubscribeButton({ tier, priceNum }: { tier: string, priceNum: number }) {
+export default function SubscribeButton({ tier, priceNum, label }: { tier: string, priceNum: number, label?: string }) {
   const [modalOpen, setModalOpen] = useState(false);
   const router = useRouter();
 
@@ -35,9 +35,9 @@ export default function SubscribeButton({ tier, priceNum }: { tier: string, pric
 
   return (
     <>
-      <div onClick={handleSubscribeClick} style={{ width: '100%' }}>
+      <div onClick={handleSubscribeClick} style={{ width: '100%', cursor: 'pointer' }}>
         <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
-          Subscribe Now
+          {label || 'Subscribe Now'}
         </MagneticButton>
       </div>
       

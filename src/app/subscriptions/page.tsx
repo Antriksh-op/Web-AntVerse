@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
@@ -15,44 +17,77 @@ import PricingTransition from './components/PricingTransition';
 
 const plans = [
   {
+    name: 'Free',
+    price: '\u20B90',
+    priceNum: 0,
+    period: '/month',
+    description: 'Explore the AntVerse ecosystem.',
+    features: ['Access to Free Tier Products', 'Access to Free Academy Courses', 'Basic Platform Access'],
+    color: 'rgba(156, 163, 175, 1)', // Gray/Silver
+    label: 'Get Started',
+    scale: 0.95
+  },
+  {
     name: 'Standard',
-    price: '$9',
-    priceNum: 750,
-    period: '/mo',
-    description: 'Essential tools for getting started.',
-    features: ['Access to Standard products', 'Basic support', 'Community access'],
-    color: 'rgba(34, 197, 94, 1)' // Green
+    price: '\u20B949',
+    priceNum: 49,
+    period: '/month',
+    description: 'Your first step into the AntVerse ecosystem.',
+    features: ['Access to all Standard Tier Products', 'Product Updates', 'Community Access', 'Standard Email Support'],
+    color: 'rgba(34, 197, 94, 1)', // Green
+    label: 'Subscribe',
+    scale: 0.98
   },
   {
     name: 'Plus',
-    price: '$19',
-    priceNum: 1590,
-    period: '/mo',
-    description: 'Advanced capabilities for professionals.',
-    features: ['Access to Standard & Plus products', 'Priority support', 'Early access features', 'Extended limits'],
-    color: 'rgba(234, 179, 8, 1)' // Yellow
+    price: '\u20B9199',
+    priceNum: 199,
+    period: '/month',
+    description: 'Unlock more products, learn new skills, and enjoy exclusive member benefits.',
+    features: ['Everything in Standard', 'Access to all Pro Tier Products', 'Priority Email Support', 'Access to Basic Academy Courses', 'Community Plus Badge', 'VIP Profile Status'],
+    color: 'rgba(234, 179, 8, 1)', // Yellow
+    label: 'Upgrade',
+    scale: 1.0
   },
   {
     name: 'Pro',
-    price: '$39',
-    priceNum: 3290,
-    period: '/mo',
-    description: 'The ultimate ecosystem for power users.',
-    features: ['Access to all products up to Pro', '24/7 Dedicated support', 'Beta testing group', 'Unlimited cloud sync', 'API access'],
-    color: 'rgba(217, 70, 239, 1)' // Pink/Purple (Fuchsia)
+    price: '\u20B9499',
+    priceNum: 499,
+    period: '/month',
+    description: 'Experience the complete AntVerse ecosystem with every product, every course, and exclusive access.',
+    features: ['Everything in Standard & Plus', 'Access to All Tier Products', 'Access to all Professional Academy Courses (including DinoX)', 'Exclusive invitations to live weekend sessions with the AntVerse team', 'Community Pro Badge', 'VVIP Profile Status'],
+    color: 'rgba(217, 70, 239, 1)', // Fuchsia
+    badge: 'Most Popular',
+    label: 'Go Pro',
+    scale: 1.05
   },
   {
-    name: 'Deluxe',
-    price: '$99',
-    priceNum: 8290,
-    period: '/mo',
-    description: 'Unrestricted access to everything.',
-    features: ['Access to ALL products including Apex', 'White-glove onboarding', 'Custom feature requests', 'Enterprise SLA', 'Dedicated account manager'],
-    color: 'rgba(239, 68, 68, 1)' // Red
+    name: 'Apex',
+    price: '\u20B9999',
+    priceNum: 999,
+    period: '/month',
+    description: 'The ultimate AntVerse membership, designed for those who want exclusive access and premium privileges.',
+    features: ['Everything in Pro', 'Founder Circle Community Badge', 'Legend Profile Status', 'Exclusive monthly live sessions with the founders', 'Vote on upcoming features & products', 'Early access to beta and experimental features', 'Highest priority email and customer support', 'Exclusive customization options', 'Special surprises & giveaways'],
+    color: 'rgba(239, 68, 68, 1)', // Red
+    badge: 'Ultimate Membership',
+    label: 'Become Apex',
+    scale: 1.1
   }
 ];
 
 export default function SubscriptionsPage() {
+  const handleMouseEnter = (color: string) => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('tierHover', { detail: { color } }));
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('tierHover', { detail: null }));
+    }
+  };
+
   return (
     <div style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden' }}>
       <NetworkBackground />
@@ -65,44 +100,59 @@ export default function SubscriptionsPage() {
       
       <PricingTransition />
 
-      {/* Pricing Section (Phase 2 untouched) */}
+      {/* Pricing Section (Phase 2) */}
       <Section className={styles.pricingSection} id="pricing-plans" style={{ zIndex: 1, position: 'relative' }}>
         <div className={styles.grid}>
           {plans.map((plan) => (
-            <GlassCard 
-              key={plan.name} 
-              className={styles.pricingCard}
-              style={{
-                borderColor: plan.color.replace('1)', '0.3)'),
-                boxShadow: `0 0 40px -10px ${plan.color.replace('1)', '0.15)')}`
-              }}
+            <div 
+              key={plan.name}
+              onMouseEnter={() => handleMouseEnter(plan.color)}
+              onMouseLeave={handleMouseLeave}
+              style={{ transform: `scale(${plan.scale})`, transformOrigin: 'center' }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <div className={styles.planHeader}>
-                  <h3 className={styles.planName} style={{ color: plan.color, textShadow: `0 0 20px ${plan.color.replace('1)', '0.4)')}` }}>
-                    {plan.name}
-                  </h3>
-                  <div className={styles.priceContainer}>
-                    <span className={styles.price}>{plan.price}</span>
-                    <span className={styles.period}>{plan.period}</span>
+              <GlassCard 
+                className={styles.pricingCard}
+                style={{
+                  borderColor: plan.color.replace('1)', '0.3)'),
+                  boxShadow: `0 0 40px -10px ${plan.color.replace('1)', '0.15)')}`
+                }}
+              >
+                {plan.badge && (
+                  <div className={styles.badge} style={{ background: plan.color, color: '#fff' }}>
+                    {plan.badge}
                   </div>
-                  <p className={styles.planDesc}>{plan.description}</p>
-                </div>
-
-                <div className={styles.featuresList}>
-                  {plan.features.map((feature, i) => (
-                    <div key={i} className={styles.featureItem}>
-                      <Check size={18} className={styles.checkIcon} style={{ color: plan.color }} />
-                      <span>{feature}</span>
+                )}
+                
+                <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div className={styles.planHeader}>
+                    <h3 className={styles.planName} style={{ color: plan.color, textShadow: `0 0 20px ${plan.color.replace('1)', '0.4)')}` }}>
+                      {plan.name}
+                    </h3>
+                    <div className={styles.priceContainer}>
+                      <span className={styles.price}>{plan.price}</span>
+                      <span className={styles.period}>{plan.period}</span>
                     </div>
-                  ))}
-                </div>
+                    <p className={styles.planDesc}>{plan.description}</p>
+                  </div>
 
-                <div className={styles.cardFooter}>
-                  <SubscribeButton tier={plan.name} priceNum={plan.priceNum} />
+                  <div className={styles.featuresList}>
+                    {plan.features.map((feature, i) => {
+                      const isHighlight = feature.includes('All Tier Products') || feature.includes('Professional Academy') || feature.includes('Founder Circle') || feature.includes('live sessions') || feature.includes('Experimental');
+                      return (
+                        <div key={i} className={styles.featureItem} style={{ fontWeight: isHighlight ? 600 : 400, color: isHighlight ? '#fff' : 'rgba(255,255,255,0.85)' }}>
+                          <Check size={18} className={styles.checkIcon} style={{ color: plan.color }} />
+                          <span>{feature}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  <div className={styles.cardFooter}>
+                    <SubscribeButton tier={plan.name} priceNum={plan.priceNum} label={plan.label} />
+                  </div>
                 </div>
-              </div>
-            </GlassCard>
+              </GlassCard>
+            </div>
           ))}
         </div>
       </Section>
