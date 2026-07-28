@@ -1,6 +1,7 @@
 import React from 'react';
 import { academyConfig } from '@/config/academy';
 import AcademyHero from './components/AcademyHero';
+import CourseTiers from './components/CourseTiers';
 import PlatformGrid from './components/PlatformGrid';
 import AcademyStats from './components/AcademyStats';
 import CommunitySection from './components/CommunitySection';
@@ -38,6 +39,10 @@ export default function AcademyPage() {
       {/* Content wrapper to appear above the background */}
       <div style={{ position: 'relative', zIndex: 1, paddingBottom: '10vh' }}>
         {academyConfig.hero && <AcademyHero config={academyConfig.hero} />}
+        
+        {/* New Course Tiers Section */}
+        <CourseTiers />
+
         {academyConfig.platforms && <PlatformGrid platforms={academyConfig.platforms} />}
         {academyConfig.futureTech && <FutureTechnologySection tech={academyConfig.futureTech} />}
         {academyConfig.statistics && <AcademyStats stats={academyConfig.statistics} />}

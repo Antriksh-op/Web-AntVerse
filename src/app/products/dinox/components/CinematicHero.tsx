@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import Image from 'next/image';
+import { Crown } from 'lucide-react';
 
 export default function CinematicHero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +47,16 @@ export default function CinematicHero() {
         <Image src="/images/logos/dinox.png" alt="DinoX" fill style={{ objectFit: 'contain', pointerEvents: 'none' }} />
       </div>
 
-      <div ref={textRef} style={{ zIndex: 2, marginTop: '2rem', textAlign: 'center' }}>
+      <div ref={textRef} style={{ zIndex: 2, marginTop: '2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ 
+          display: 'inline-flex', alignItems: 'center', gap: '0.5rem', 
+          background: 'rgba(217, 70, 239, 0.1)', border: '1px solid rgba(217, 70, 239, 0.3)', 
+          padding: '0.5rem 1rem', borderRadius: '20px', color: '#d946ef', 
+          marginBottom: '1rem', boxShadow: '0 0 20px rgba(217, 70, 239, 0.15)'
+        }}>
+          <Crown size={16} />
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>Professional Academy Course</span>
+        </div>
         <h1 style={{ fontSize: '3rem', letterSpacing: '8px', textTransform: 'uppercase', background: 'linear-gradient(to right, #4facfe, #00f2fe)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           Awaken Your Universe
         </h1>
