@@ -184,9 +184,9 @@ export default function NetworkBackground() {
   return (
     <div 
       style={{ 
-        position: 'absolute', 
-        top: 0, left: 0, right: 0, bottom: 0, 
-        zIndex: 0, 
+        position: 'fixed', 
+        top: 0, left: 0, width: '100vw', height: '100vh', 
+        zIndex: -1, 
         pointerEvents: 'auto',
         background: 'radial-gradient(circle at 50% 50%, rgba(20, 25, 35, 1) 0%, var(--bg-primary) 100%)',
         overflow: 'hidden'
