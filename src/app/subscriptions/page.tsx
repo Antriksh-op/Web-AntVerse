@@ -1,10 +1,17 @@
 import React from 'react';
 import Section from '@/components/Section';
 import GlassCard from '@/components/GlassCard';
-import MagneticButton from '@/components/MagneticButton';
 import styles from './subscriptions.module.css';
 import { Check } from 'lucide-react';
 import SubscribeButton from './SubscribeButton';
+
+// Phase 1 Components
+import NetworkBackground from './components/NetworkBackground';
+import SubscriptionHero from './components/SubscriptionHero';
+import EcosystemTimeline from './components/EcosystemTimeline';
+import TwoWaysToJoin from './components/TwoWaysToJoin';
+import WhyAntVerse from './components/WhyAntVerse';
+import PricingTransition from './components/PricingTransition';
 
 const plans = [
   {
@@ -43,15 +50,19 @@ const plans = [
 
 export default function SubscriptionsPage() {
   return (
-    <div className={styles.container}>
-      <Section className={styles.headerSection}>
-        <h1 className={styles.title}>Unlock the Ecosystem</h1>
-        <p className={styles.subtitle}>
-          Subscribe to AntVerse to get unrestricted access to a growing suite of premium software.
-        </p>
-      </Section>
+    <div style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden' }}>
+      <NetworkBackground />
+      
+      {/* Ecosystem Introduction (Phase 1) */}
+      <SubscriptionHero />
+      <EcosystemTimeline />
+      <TwoWaysToJoin />
+      <WhyAntVerse />
+      
+      <PricingTransition />
 
-      <Section className={styles.pricingSection}>
+      {/* Pricing Section (Phase 2 untouched) */}
+      <Section className={styles.pricingSection} id="pricing-plans" style={{ zIndex: 1, position: 'relative' }}>
         <div className={styles.grid}>
           {plans.map((plan) => (
             <GlassCard key={plan.name} className={styles.pricingCard}>
