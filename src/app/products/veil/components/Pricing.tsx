@@ -7,12 +7,26 @@ import UpiCheckoutModal from '@/components/UpiCheckoutModal';
 import { Check, Download } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
+import { createClient } from '@/utils/supabase/client';
+
 export default function Pricing() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const router = useRouter();
 
   const handlePaymentSuccess = async () => {
-    // In a real app, this would hit an API to grant the subscription.
+    const supabase = createClient();
+    
+    // Set expiry to exactly 30 days from now
+    const expiryDate = new Date();
+    expiryDate.setDate(expiryDate.getDate() + 30);
+    
+    // Update user metadata in Supabase
+    await supabase.auth.updateUser({
+      data: {
+        veil_subscription_expiry: expiryDate.toISOString()
+      }
+    });
+
     // We redirect to dashboard where they can see their active Veil subscription and download it.
     setTimeout(() => {
       router.push('/dashboard');
@@ -20,7 +34,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className={styles.section} style={{ padding: '8rem 2rem' }}>
+    <div id="veil-pricing" className={styles.section} style={{ padding: '8rem 2rem' }}>
       <div className={styles.headerSection}>
         <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '1rem' }}>Access Veil</h2>
         <p className={styles.subtitle}>

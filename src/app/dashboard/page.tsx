@@ -8,6 +8,7 @@ import MagneticButton from '@/components/MagneticButton';
 import styles from './dashboard.module.css';
 import LicenseCard from './LicenseCard';
 import Link from 'next/link';
+import CountdownTimer from '@/components/CountdownTimer';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -58,6 +59,30 @@ export default async function DashboardPage() {
                 <p>You have full access to the ecosystem tier.</p>
               </div>
               <span className={styles.statusBadge}>Active</span>
+            </GlassCard>
+          </div>
+        )}
+
+        {user.user_metadata?.veil_subscription_expiry && new Date(user.user_metadata.veil_subscription_expiry) > new Date() && (
+          <div className={styles.subscriptionSection} style={{ marginTop: '2rem' }}>
+            <h2 className={styles.sectionTitle}>Veil Subscription</h2>
+            <GlassCard className={styles.activeSubCard} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+              <div className={styles.subContent}>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <img src="/antverse-logo.png" alt="Veil" width={24} height={24} style={{ filter: 'brightness(0) invert(1)' }} />
+                  Veil Pro Tier
+                </h3>
+                <p style={{ marginTop: '0.5rem', color: 'rgba(255,255,255,0.7)' }}>Your 1-month subscription is active. You have full access.</p>
+              </div>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '1rem' }}>
+                <CountdownTimer expiryDate={user.user_metadata.veil_subscription_expiry} />
+                <a href="#" style={{ textDecoration: 'none' }}>
+                  <MagneticButton variant="primary" style={{ padding: '0.8rem 2rem', background: '#10b981', color: '#fff', fontSize: '0.9rem', border: 'none' }}>
+                    Download for Windows
+                  </MagneticButton>
+                </a>
+              </div>
             </GlassCard>
           </div>
         )}
