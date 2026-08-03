@@ -23,7 +23,7 @@ export default function HeroSection() {
         >
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(16, 185, 129, 0.1)', padding: '0.5rem 1rem', borderRadius: '50px', width: 'fit-content', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
             <Shield size={16} color="#10b981" />
-            <span style={{ color: '#10b981', fontSize: '0.9rem', fontWeight: 600, letterSpacing: '1px' }}>APEX TIER COMPANION</span>
+            <span style={{ color: '#10b981', fontSize: '0.9rem', fontWeight: 600, letterSpacing: '1px' }}>PRO TIER COMPANION</span>
           </div>
 
           <h1 className={styles.title}>

@@ -23,9 +23,9 @@ export default function EcosystemTieIn() {
         
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '800px' }}>
           <Network size={48} color="#10b981" style={{ marginBottom: '2rem' }} />
-          <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1.5rem' }}>An AntVerse Apex Product</h2>
+          <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1.5rem' }}>An AntVerse Pro Product</h2>
           <p style={{ fontSize: '1.2rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.7)', marginBottom: '3rem' }}>
-            Veil isn't just an isolated application. It is an official Apex Tier product deeply integrated within the AntVerse ecosystem, sharing the same unified account, security infrastructure, and vision for the future.
+            Veil isn't just an isolated application. It is an official Pro Tier product deeply integrated within the AntVerse ecosystem, sharing the same unified account, security infrastructure, and vision for the future.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'center', marginBottom: '3rem' }}>
