@@ -11,6 +11,7 @@ import InterviewMode from './components/InterviewMode';
 import TargetAudience from './components/TargetAudience';
 import EcosystemTieIn from './components/EcosystemTieIn';
 import ImageGallery from './components/ImageGallery';
+import Pricing from './components/Pricing';
 import FinalCTA from './components/FinalCTA';
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function VeilPage() {
         <TargetAudience />
         <EcosystemTieIn />
         <ImageGallery />
+        <Pricing />
         <FinalCTA />
       </div>
     </div>
