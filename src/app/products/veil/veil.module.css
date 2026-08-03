@@ -1,8 +1,6 @@
 .container {
   min-height: 100vh;
-  padding-top: 100px;
   padding-bottom: 80px;
-  background-color: #000; /* Deep black foundation */
   color: #fff;
   position: relative;
   overflow: hidden;

@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import styles from '../veil.module.css';
-import { EyeOff, MonitorOff, Lock, Laptop } from 'lucide-react';
+import { EyeOff, MonitorOff, Lock, Laptop, Cpu, Keyboard } from 'lucide-react';
 
 const features = [
   {
@@ -24,6 +24,16 @@ const features = [
     icon: <Laptop size={24} color="#06b6d4" />,
     title: "Ambient Workspace",
     desc: "Veil feels like part of your operating system. Not another application."
+  },
+  {
+    icon: <Cpu size={24} color="#06b6d4" />,
+    title: "Silent Operation",
+    desc: "Consumes minimal system resources, running quietly in the background without draining battery or CPU."
+  },
+  {
+    icon: <Keyboard size={24} color="#06b6d4" />,
+    title: "Keyboard Native",
+    desc: "Instantly summon Veil with a global hotkey. No need to click icons or navigate menus."
   }
 ];
 

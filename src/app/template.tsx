@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 
 export default function Template({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isVeilPage = pathname?.startsWith('/products/veil');
 
   return (
     <AnimatePresence mode="wait">
@@ -15,7 +16,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.5, ease: 'easeInOut' }}
-        style={{ minHeight: '100vh', paddingTop: '80px' }}
+        style={{ minHeight: '100vh', paddingTop: isVeilPage ? '0px' : '80px' }}
       >
         {children}
       </motion.div>

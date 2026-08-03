@@ -58,7 +58,8 @@ export default function VeilBackground() {
     window.addEventListener('scroll', handleScroll);
 
     const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, width, height);
       
       // Smooth mouse follow for ambient light
       mouse.x += (mouse.targetX - mouse.x) * 0.05;

@@ -60,7 +60,21 @@ export default function ImageGallery() {
   return (
     <div className={styles.section} style={{ padding: '4rem 2rem 8rem 2rem' }}>
       <div className={styles.headerSection}>
-        <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '1rem' }}>Configurable Workspace</h2>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+          <h2 style={{ fontSize: '3rem', fontWeight: 700, margin: 0 }}>Configurable Workspace</h2>
+          <span style={{ 
+            background: 'rgba(6, 182, 212, 0.15)', 
+            color: '#06b6d4', 
+            padding: '0.25rem 0.75rem', 
+            borderRadius: '50px', 
+            fontSize: '0.85rem',
+            fontWeight: 600,
+            border: '1px solid rgba(6, 182, 212, 0.3)',
+            whiteSpace: 'nowrap'
+          }}>
+            Coming in Future Updates
+          </span>
+        </div>
         <p className={styles.subtitle}>
           Adapt Veil to your unique workflow. It can be a minimalist bar, a detailed sidebar, or a sprawling workspace.
         </p>

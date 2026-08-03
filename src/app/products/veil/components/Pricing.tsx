@@ -49,7 +49,7 @@ export default function Pricing() {
 
           <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'rgba(255,255,255,0.9)', marginBottom: '0.5rem' }}>1 Month Subscription</h3>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginBottom: '2rem' }}>
-            <span style={{ fontSize: '3.5rem', fontWeight: 800 }}>₹299</span>
+            <span style={{ fontSize: '3.5rem', fontWeight: 800 }}>₹199</span>
             <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem' }}>/ month</span>
           </div>
 
@@ -88,7 +88,7 @@ export default function Pricing() {
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         title="Veil - 1 Month Subscription"
-        price={299}
+        price={199}
         onSuccess={handlePaymentSuccess}
       />
     </div>

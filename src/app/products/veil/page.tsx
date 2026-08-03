@@ -8,6 +8,7 @@ import InvisibleByDesign from './components/InvisibleByDesign';
 import UnderTheHood from './components/UnderTheHood';
 import AiCapabilities from './components/AiCapabilities';
 import InterviewMode from './components/InterviewMode';
+import ComputerVision from './components/ComputerVision';
 import TargetAudience from './components/TargetAudience';
 import EcosystemTieIn from './components/EcosystemTieIn';
 import ImageGallery from './components/ImageGallery';
@@ -30,6 +31,7 @@ export default function VeilPage() {
         <UnderTheHood />
         <AiCapabilities />
         <InterviewMode />
+        <ComputerVision />
         <TargetAudience />
         <EcosystemTieIn />
         <ImageGallery />
