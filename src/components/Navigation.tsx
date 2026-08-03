@@ -50,7 +50,8 @@ export default function Navigation() {
       <div className={styles.container}>
         <div className={styles.navInner}>
           {/* Logo */}
-          <Link href="/" className={styles.logo}>
+          <Link href="/" className={styles.logo} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <img src="/antverse-logo.png" alt="AntVerse Logo" width={32} height={32} style={{ objectFit: 'contain' }} />
             AntVerse
           </Link>
 

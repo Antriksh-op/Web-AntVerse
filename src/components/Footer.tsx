@@ -21,7 +21,10 @@ export default function Footer() {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4rem' }}>
           <div style={{ maxWidth: '300px' }}>
-            <h3 style={{ fontFamily: 'var(--font-outfit)', fontSize: '2rem', marginBottom: '1rem', background: 'linear-gradient(135deg, #fff, #a1a1aa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 800 }}>AntVerse</h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '1rem' }}>
+              <img src="/antverse-logo.png" alt="AntVerse Logo" width={48} height={48} style={{ objectFit: 'contain' }} />
+              <h3 style={{ fontFamily: 'var(--font-outfit)', fontSize: '2rem', background: 'linear-gradient(135deg, #fff, #a1a1aa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 800, margin: 0 }}>AntVerse</h3>
+            </div>
             <p style={{ color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, marginBottom: '2rem' }}>
               A premium ecosystem of software, learning, innovation, and community.
             </p>
