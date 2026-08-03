@@ -48,6 +48,7 @@ export default function SubscribeButton({ tier, priceNum, label }: { tier: strin
           title={`${tier} Subscription`}
           price={priceNum}
           onSuccess={executeSubscription}
+          isComingSoon={true}
         />
       )}
     </>

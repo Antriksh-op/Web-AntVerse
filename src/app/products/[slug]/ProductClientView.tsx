@@ -236,6 +236,7 @@ export default function ProductClientView({ product, isLoggedIn, hasLicense }: {
           title={`${product.title} License`}
           price={getProductPrice()}
           onSuccess={executeClaim}
+          isComingSoon={true}
         />
       )}
     </div>

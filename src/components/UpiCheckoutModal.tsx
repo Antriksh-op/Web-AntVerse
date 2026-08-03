@@ -12,9 +12,10 @@ interface UpiCheckoutModalProps {
   title: string;
   price: number;
   onSuccess: () => Promise<void>;
+  isComingSoon?: boolean;
 }
 
-export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSuccess }: UpiCheckoutModalProps) {
+export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSuccess, isComingSoon = false }: UpiCheckoutModalProps) {
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
   const [showButton, setShowButton] = useState(false);
@@ -114,6 +115,19 @@ export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSucc
             )}
 
             {!success ? (
+              isComingSoon ? (
+                <div style={{ padding: '2rem 1rem' }}>
+                  <h3 style={{ fontSize: '2rem', marginBottom: '1rem', fontWeight: 'bold', background: 'linear-gradient(to right, #fff, #888)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Coming Soon...</h3>
+                  <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', lineHeight: 1.6 }}>
+                    We are currently building this feature. Stay tuned for updates!
+                  </p>
+                  <div onClick={onClose} style={{ width: '100%' }}>
+                    <MagneticButton variant="primary" style={{ width: '100%', padding: '1rem' }}>
+                      Got it
+                    </MagneticButton>
+                  </div>
+                </div>
+              ) : (
               <>
                 <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{title}</h3>
                 <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
@@ -160,6 +174,7 @@ export default function UpiCheckoutModal({ isOpen, onClose, title, price, onSucc
                   )}
                 </div>
               </>
+              )
             ) : (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.8 }}
