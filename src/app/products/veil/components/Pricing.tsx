@@ -1,44 +1,15 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import styles from '../veil.module.css';
-import MagneticButton from '@/components/MagneticButton';
-import UpiCheckoutModal from '@/components/UpiCheckoutModal';
-import { Check, Download } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-
-import { createClient } from '@/utils/supabase/client';
 
 export default function Pricing() {
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const router = useRouter();
-
-  const handlePaymentSuccess = async () => {
-    const supabase = createClient();
-    
-    // Set expiry to exactly 30 days from now
-    const expiryDate = new Date();
-    expiryDate.setDate(expiryDate.getDate() + 30);
-    
-    // Update user metadata in Supabase
-    await supabase.auth.updateUser({
-      data: {
-        veil_subscription_expiry: expiryDate.toISOString()
-      }
-    });
-
-    // We redirect to dashboard where they can see their active Veil subscription and download it.
-    setTimeout(() => {
-      router.push('/dashboard');
-    }, 1500);
-  };
-
   return (
     <div id="veil-pricing" className={styles.section} style={{ padding: '8rem 2rem' }}>
       <div className={styles.headerSection}>
-        <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '1rem' }}>Access Veil</h2>
-        <p className={styles.subtitle}>
-          Veil is continuously evolving. Get instant access to the latest capabilities with a simple monthly subscription.
+        <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '1rem' }}>In-App Purchase</h2>
+        <p className={styles.subtitle} style={{ maxWidth: '700px', margin: '0 auto' }}>
+          Veil is free to download. After opening Veil and signing up, you will need to purchase a 1 Month Subscription to activate your account.
         </p>
       </div>
 
@@ -50,61 +21,44 @@ export default function Pricing() {
         style={{ display: 'flex', justifyContent: 'center' }}
       >
         <div className={styles.glassPanel} style={{ 
-          maxWidth: '450px', 
+          maxWidth: '650px', 
           width: '100%',
           padding: '3rem 2.5rem', 
           display: 'flex', 
           flexDirection: 'column',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          border: '1px solid rgba(239, 68, 68, 0.2)'
         }}>
           {/* Subtle glow behind the card content */}
-          <div style={{ position: 'absolute', top: 0, right: 0, width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(20px)' }} />
+          <div style={{ position: 'absolute', top: 0, right: 0, width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(239,68,68,0.1) 0%, transparent 70%)', filter: 'blur(30px)' }} />
 
-          <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'rgba(255,255,255,0.9)', marginBottom: '0.5rem' }}>1 Month Subscription</h3>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginBottom: '2rem' }}>
-            <span style={{ fontSize: '3.5rem', fontWeight: 800 }}>₹199</span>
-            <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem' }}>/ month</span>
+          <h3 style={{ fontSize: '2rem', fontWeight: 700, color: '#fff', marginBottom: '1rem', textAlign: 'center' }}>Subscription Required</h3>
+          <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.8)', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+            Price: <span style={{ color: '#fbbf24', fontWeight: 700 }}>199rs/month only</span>
+          </p>
+
+          <div style={{ background: 'rgba(0,0,0,0.3)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '2rem' }}>
+            <p style={{ color: '#fff', fontWeight: 600, marginBottom: '1rem' }}>To activate your subscription, please follow these steps:</p>
+            <ol style={{ color: 'rgba(255,255,255,0.8)', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', lineHeight: 1.6 }}>
+              <li>Email us at <strong style={{ color: '#fff' }}>antverseofficial@gmail.com</strong> using the exact template below.</li>
+              <li><strong style={{ color: '#fbbf24' }}>Important:</strong> Email us from the <u style={{ textUnderlineOffset: '4px' }}>exact same email address</u> you used to sign up for Veil!</li>
+              <li>We will share a payment link or QR Code.</li>
+              <li>After payment, we will manually grant you access.</li>
+            </ol>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '3rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <Check size={20} color="#10b981" />
-              <span style={{ color: 'rgba(255,255,255,0.8)' }}>Full access to all Veil features</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <Check size={20} color="#10b981" />
-              <span style={{ color: 'rgba(255,255,255,0.8)' }}>Interview Mode Included</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <Check size={20} color="#10b981" />
-              <span style={{ color: 'rgba(255,255,255,0.8)' }}>Free upcoming updates</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <Download size={20} color="#10b981" />
-              <span style={{ color: 'rgba(255,255,255,0.8)' }}>Immediate Windows Download</span>
-            </div>
-          </div>
-
-          <div onClick={() => setIsCheckoutOpen(true)}>
-            <MagneticButton variant="primary" style={{ width: '100%', padding: '1.2rem', background: '#fff', color: '#000', fontSize: '1.1rem' }}>
-              Subscribe Now
-            </MagneticButton>
+          <div style={{ background: '#111', padding: '1.5rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', fontFamily: 'monospace', fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>
+            <p style={{ marginBottom: '1rem', color: '#fff', fontWeight: 600 }}>Subject: Veil Subscription Activation</p>
+            <p>Hello AntVerse Team,</p>
+            <p style={{ marginTop: '1rem' }}>I would like to purchase a 1-month subscription for Veil.</p>
+            <p style={{ marginTop: '0.5rem' }}>My Registered Email: [Your Email Here]</p>
+            <p style={{ marginTop: '1rem' }}>Please send me the payment details.</p>
+            <p style={{ marginTop: '0.5rem' }}>Thank you!</p>
           </div>
           
-          <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', marginTop: '1.5rem' }}>
-            No full purchase license available. Veil is subscription-only to support continuous AI intelligence updates.
-          </p>
         </div>
       </motion.div>
-
-      <UpiCheckoutModal 
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        title="Veil - 1 Month Subscription"
-        price={199}
-        onSuccess={handlePaymentSuccess}
-      />
     </div>
   );
 }
