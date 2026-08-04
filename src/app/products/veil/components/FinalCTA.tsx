@@ -10,24 +10,14 @@ export default function FinalCTA() {
 
   const [isDownloading, setIsDownloading] = React.useState(false);
 
-  const handleDownload = async () => {
-    try {
-      setIsDownloading(true);
-      const res = await fetch('https://api.github.com/repos/Antriksh-op/Prject-Veil/releases/latest');
-      if (!res.ok) throw new Error('Failed to fetch release');
-      const data = await res.json();
-      const exeAsset = data.assets?.find((asset: any) => asset.name.endsWith('.exe'));
-      if (exeAsset && exeAsset.browser_download_url) {
-        window.location.href = exeAsset.browser_download_url;
-      } else {
-        alert('Download not available at the moment.');
-      }
-    } catch (error) {
-      console.error(error);
-      alert('Failed to download. Please try again later.');
-    } finally {
+  const handleDownload = () => {
+    setIsDownloading(true);
+    window.location.href = '/api/download-veil';
+    
+    // Reset the button after a few seconds assuming the download has started
+    setTimeout(() => {
       setIsDownloading(false);
-    }
+    }, 5000);
   };
 
   return (
