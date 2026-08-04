@@ -8,6 +8,28 @@ import { useRouter } from 'next/navigation';
 export default function FinalCTA() {
   const router = useRouter();
 
+  const [isDownloading, setIsDownloading] = React.useState(false);
+
+  const handleDownload = async () => {
+    try {
+      setIsDownloading(true);
+      const res = await fetch('https://api.github.com/repos/Antriksh-op/Prject-Veil/releases/latest');
+      if (!res.ok) throw new Error('Failed to fetch release');
+      const data = await res.json();
+      const exeAsset = data.assets?.find((asset: any) => asset.name.endsWith('.exe'));
+      if (exeAsset && exeAsset.browser_download_url) {
+        window.location.href = exeAsset.browser_download_url;
+      } else {
+        alert('Download not available at the moment.');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('Failed to download. Please try again later.');
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   return (
     <div className={styles.section} style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <motion.div
@@ -27,9 +49,11 @@ export default function FinalCTA() {
         </p>
 
         <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
-          <MagneticButton variant="primary" style={{ padding: '1.2rem 3.5rem', background: '#fff', color: '#000', fontSize: '1.1rem' }}>
-            Download Veil
-          </MagneticButton>
+          <div onClick={handleDownload} style={{ cursor: isDownloading ? 'wait' : 'pointer', opacity: isDownloading ? 0.7 : 1 }}>
+            <MagneticButton variant="primary" style={{ padding: '1.2rem 3.5rem', background: '#fff', color: '#000', fontSize: '1.1rem' }}>
+              {isDownloading ? 'Downloading...' : 'Download for Windows'}
+            </MagneticButton>
+          </div>
           <div onClick={() => router.push('/')}>
             <MagneticButton variant="secondary" style={{ padding: '1.2rem 3.5rem', borderColor: 'rgba(255,255,255,0.2)', color: '#fff', fontSize: '1.1rem' }}>
               Explore AntVerse
