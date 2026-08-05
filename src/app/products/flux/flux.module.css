@@ -1,5 +1,5 @@
 .pageContainer {
-  background-color: #050505;
+  background-color: transparent; /* Background now handled by canvas */
   color: #ffffff;
   min-height: 100vh;
   overflow-x: hidden;
@@ -7,50 +7,7 @@
   font-family: var(--font-inter), sans-serif;
 }
 
-/* Background Gradients for Liquid Glass */
-.ambientBackground {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.glowOrb1 {
-  position: absolute;
-  top: -10%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0, 0, 0, 0) 60%);
-  filter: blur(80px);
-}
-
-.glowOrb2 {
-  position: absolute;
-  bottom: -20%;
-  left: -10%;
-  width: 70vw;
-  height: 70vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(0, 0, 0, 0) 60%);
-  filter: blur(100px);
-}
-
-.glowOrb3 {
-  position: absolute;
-  top: 40%;
-  left: 40%;
-  width: 40vw;
-  height: 40vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(0, 0, 0, 0) 60%);
-  filter: blur(90px);
-}
+/* Ambient Background removed - handled by Canvas */
 
 .section {
   position: relative;
@@ -74,7 +31,7 @@
 }
 
 .heroAccent {
-  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  background: linear-gradient(90deg, #0055ff, #00f0ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -111,7 +68,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -119,8 +76,8 @@
 .glassCard:hover {
   transform: translateY(-5px);
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.15);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 10px 40px -10px rgba(0, 240, 255, 0.15);
 }
 
 .glassCard:hover::before {
@@ -141,8 +98,8 @@
 }
 
 .glassCard:hover .cardIconWrapper {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.3);
   transform: scale(1.05);
 }
 
