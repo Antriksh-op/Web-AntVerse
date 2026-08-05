@@ -12,7 +12,21 @@ export const metadata = {
 
 export default async function ProductsPage() {
   const supabase = await createClient();
-  const { data: products } = await supabase.from('products').select('*').order('created_at', { ascending: true });
+  const { data: dbProducts } = await supabase.from('products').select('*').order('created_at', { ascending: true });
+
+  const products = dbProducts || [];
+
+  // Inject Flux manually since we can't write to Supabase directly here
+  products.push({
+    id: 'flux-manual',
+    slug: 'flux',
+    title: 'Flux',
+    tagline: 'Liquid Glass Currency Conversion',
+    description: 'Bridge the gap between global fiat and crypto with blazing speed and an obsessively polished interface.',
+    tier: 'Free',
+    icon_name: 'Zap',
+    created_at: new Date().toISOString()
+  });
 
   return (
     <div className={styles.productsContainer}>
@@ -23,7 +37,7 @@ export default async function ProductsPage() {
       </Section>
       
       {/* Pass the data to our cinematic Client Component */}
-      <ProductShowcase products={products || []} />
+      <ProductShowcase products={products} />
     </div>
   );
 }
