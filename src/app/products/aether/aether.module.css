@@ -85,8 +85,8 @@
 /* Logo */
 .logoWrapper {
   position: relative;
-  width: 140px;
-  height: 140px;
+  width: 240px;
+  height: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,12 +259,24 @@
 }
 
 /* =========================================
+   LEGACY SECTIONS WRAPPER
+   ========================================= */
+.legacySectionsWrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 6rem;
+}
+
+/* =========================================
    FEATURES
    ========================================= */
 .featuresSection {
   position: relative;
   z-index: 1;
-  padding: 6rem 2rem 8rem;
+  padding: 6rem 2rem 4rem;
   max-width: 1200px;
   margin: 0 auto;
 }
