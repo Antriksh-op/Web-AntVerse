@@ -41,10 +41,11 @@ export default function AetherHero() {
             <Image
               src="/images/logos/aether.png"
               alt="Aether Browser Logo"
-              width={220}
-              height={220}
-              style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 40px rgba(140,180,255,0.5)) drop-shadow(0 0 80px rgba(100,140,220,0.3))' }}
+              width={360}
+              height={360}
+              style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 40px rgba(140,180,255,0.5)) drop-shadow(0 0 80px rgba(100,140,220,0.3))', pointerEvents: 'none' }}
               priority
+              draggable={false}
             />
           </motion.div>
           {/* Glow ring */}
