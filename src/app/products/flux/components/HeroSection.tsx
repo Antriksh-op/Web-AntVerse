@@ -41,8 +41,8 @@ export default function HeroSection() {
         </div>
         
         <h1 className={styles.heroTitle}>
-          Liquid Glass.<br />
-          <span className={styles.heroAccent}>Blazing Speed.</span>
+          Global Currency.<br />
+          <span className={styles.heroAccent}>Instant Clarity.</span>
         </h1>
         
         <p className={styles.heroSubtitle} style={{ margin: '0 auto 3rem auto' }}>
