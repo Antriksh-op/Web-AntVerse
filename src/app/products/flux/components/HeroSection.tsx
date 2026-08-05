@@ -36,7 +36,7 @@ export default function HeroSection() {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: 'rgba(255,255,255,0.05)', borderRadius: '100px', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '2rem' }}>
-          <Zap size={16} color="#ec4899" />
+          <Zap size={16} color="#06b6d4" />
           <span style={{ fontSize: '0.875rem', fontWeight: 500, letterSpacing: '0.05em' }}>FREE TIER PRODUCT BY ANTVERSE</span>
         </div>
         

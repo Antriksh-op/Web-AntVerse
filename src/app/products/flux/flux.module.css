@@ -1,5 +1,5 @@
 .pageContainer {
-  background-color: transparent; /* Background now handled by canvas */
+  background-color: #020205; /* Deep blue/black background */
   color: #ffffff;
   min-height: 100vh;
   overflow-x: hidden;
