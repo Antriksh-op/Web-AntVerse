@@ -16,7 +16,7 @@ export default async function ProductsPage() {
 
   const products = dbProducts || [];
 
-  // Inject Flux manually since we can't write to Supabase directly here
+  // Inject Flux and Zyrax manually since we can't write to Supabase directly here
   products.push({
     id: 'flux-manual',
     slug: 'flux',
@@ -24,6 +24,17 @@ export default async function ProductsPage() {
     tagline: 'Liquid Glass Currency Conversion',
     description: 'Bridge the gap between global fiat and crypto with blazing speed and an obsessively polished interface.',
     tier: 'Free',
+    icon_name: 'Zap',
+    created_at: new Date().toISOString()
+  });
+
+  products.push({
+    id: 'zyrax-manual',
+    slug: 'zyrax',
+    title: 'Zyrax',
+    tagline: 'The Ultimate Productivity Launcher',
+    description: 'A lightning-fast, floating search bar and AI assistant built directly into your desktop.',
+    tier: 'Standard',
     icon_name: 'Zap',
     created_at: new Date().toISOString()
   });

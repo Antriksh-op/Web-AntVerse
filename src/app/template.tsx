@@ -9,9 +9,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
   const isVeilPage = pathname?.startsWith('/products/veil');
   const isFluxPage = pathname?.startsWith('/products/flux');
   const isAetherPage = pathname?.startsWith('/products/aether');
+  const isZyraxPage = pathname?.startsWith('/products/zyrax');
   const isProductsPage = pathname === '/products';
   
-  const noPadding = isVeilPage || isFluxPage || isAetherPage || isProductsPage;
+  const noPadding = isVeilPage || isFluxPage || isAetherPage || isZyraxPage || isProductsPage;
 
   return (
     <AnimatePresence mode="wait">
