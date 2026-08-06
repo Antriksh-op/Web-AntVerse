@@ -194,7 +194,7 @@ export default function ZyraxPage() {
 
           <div style={{ marginTop: '3rem' }}>
             <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'rgba(255,255,255,0.9)' }}>Payment Screen</h3>
-            <img src="/images/products/zyrax/3.png" alt="Zyrax Payment" style={{ width: '100%', maxWidth: '800px', margin: '0 auto', height: 'auto', display: 'block', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.1)' }} />
+            <img src="/images/products/zyrax/3.png" alt="Zyrax Payment" style={{ width: '100%', maxWidth: '400px', margin: '0 auto', height: 'auto', display: 'block', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.1)' }} />
           </div>
         </div>
       </section>
