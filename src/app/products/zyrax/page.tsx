@@ -42,7 +42,8 @@ export default function ZyraxPage() {
               src="/images/logos/zyrax.png"
               alt="Zyrax Logo"
               fill
-              style={{ objectFit: 'contain' }}
+              draggable={false}
+              style={{ objectFit: 'contain', pointerEvents: 'none' }}
               priority
             />
           </motion.div>
