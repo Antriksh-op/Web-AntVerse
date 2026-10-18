@@ -39,6 +39,17 @@ export default async function ProductsPage() {
     created_at: new Date().toISOString()
   });
 
+  products.push({
+    id: 'qrio-manual',
+    slug: 'qrio',
+    title: 'Qrio',
+    tagline: 'Scan the world. Create your code.',
+    description: 'A modern, desktop-first QR Code generator, customization studio, and reader for Windows. 100% offline, zero cloud tracking, and free forever.',
+    tier: 'Free',
+    icon_name: 'Zap',
+    created_at: new Date().toISOString()
+  });
+
   return (
     <div className={styles.productsContainer}>
       <LowPolyBackground />

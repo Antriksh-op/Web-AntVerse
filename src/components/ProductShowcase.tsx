@@ -62,7 +62,7 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                     Discover {product.title}
                   </MagneticButton>
                 </Link>
-                {product.slug !== 'aether' && product.slug !== 'veil' && product.slug !== 'flux' && product.slug !== 'zyrax' && (
+                {product.slug !== 'aether' && product.slug !== 'veil' && product.slug !== 'flux' && product.slug !== 'zyrax' && product.slug !== 'qrio' && (
                   <MagneticButton variant="glass" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
                     Download
                   </MagneticButton>
@@ -90,7 +90,7 @@ export default function ProductShowcase({ products }: { products: any[] }) {
                     transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                     style={{ position: 'relative', width: '60%', height: '60%', minWidth: '150px', minHeight: '150px', maxWidth: '350px', maxHeight: '350px' }}
                   >
-                    {product.slug === 'aether' || product.slug === 'veil' || product.slug === 'flux' || product.slug === 'zyrax' ? (
+                    {product.slug === 'aether' || product.slug === 'veil' || product.slug === 'flux' || product.slug === 'zyrax' || product.slug === 'qrio' ? (
                       <Image 
                         src={`/images/logos/${product.slug}.png`}
                         alt={`${product.title} Logo`}
