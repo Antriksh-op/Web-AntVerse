@@ -192,7 +192,7 @@ export default function QrioPage() {
 
           <motion.div variants={itemVariants} className={styles.heroActions}>
             <Link 
-              href="https://github.com/Antriksh-op/Project-Qrio/releases/download/v1.0.0/Qrio.Setup.1.0.0.exe" 
+              href="https://github.com/Antriksh-op/Project-Qrio-releases/releases/download/v1.0.0/Qrio.Setup.1.0.0.exe" 
               className={styles.primaryDownloadBtn}
             >
               <Download size={20} />
@@ -200,7 +200,7 @@ export default function QrioPage() {
             </Link>
 
             <Link 
-              href="https://github.com/Antriksh-op/Project-Qrio" 
+              href="https://github.com/Antriksh-op/Project-Qrio-releases" 
               target="_blank"
               rel="noopener noreferrer"
               className={styles.secondaryBtn}
@@ -332,7 +332,7 @@ export default function QrioPage() {
 
           <div className={styles.pricingAction}>
             <Link 
-              href="https://github.com/Antriksh-op/Project-Qrio/releases/download/v1.0.0/Qrio.Setup.1.0.0.exe" 
+              href="https://github.com/Antriksh-op/Project-Qrio-releases/releases/download/v1.0.0/Qrio.Setup.1.0.0.exe" 
               className={styles.primaryDownloadBtn}
             >
               <Download size={20} />
